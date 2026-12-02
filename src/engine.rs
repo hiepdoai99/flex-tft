@@ -154,9 +154,13 @@ pub fn craftable_items(comp: &Comp, components: &[Component], d: &Dataset) -> Ve
 fn tier_value(tier: &str) -> f32 {
     match tier {
         "S" => 1.0,
+        "A+" => 0.9,
         "A" => 0.8,
+        "B+" => 0.7,
         "B" => 0.6,
-        _ => 0.4,
+        "C" => 0.4,
+        "D" => 0.2,
+        _ => 0.0,
     }
 }
 
@@ -242,15 +246,21 @@ pub fn rank_comps(s: &GameState, d: &Dataset) -> Vec<CompAdvice> {
                 "Chưa có carry {}. Cần giữ phương án tạm.",
                 d.champion(&c.carry).name
             ));
+            if let Some(condition) = &d.champion(&c.carry).unlock_condition {
+                reasons.push(format!("Carry cần điều kiện mở khóa: {condition}"));
+            }
         }
         if contested {
             reasons.push("Bạn đánh dấu bài này bị tranh: trừ 10 điểm linh hoạt.".into());
+        }
+        if c.notes.contains("Có trang bị đặc biệt") {
+            reasons.push("Khung nguồn có ấn/đồ đặc biệt. Kiểm tra điều kiện ở chi tiết; MVP chưa tính sở hữu các món này.".into());
         }
         if s.hp <= 35 && gap >= 2 {
             reasons.push("Máu thấp và còn xa cấp mục tiêu; ưu tiên ổn định bàn hiện tại.".into());
         }
         if owned.is_empty() && s.components.is_empty() {
-            reasons.push("Thiếu dữ liệu đầu vào: thứ tự hiện tại chủ yếu phản ánh tier mẫu, chưa đủ để chốt bài.".into());
+            reasons.push("Thiếu dữ liệu đầu vào: thứ tự hiện tại chủ yếu phản ánh tier nguồn, chưa đủ để chốt bài.".into());
         }
         result.push(CompAdvice {
             comp_id: c.id.clone(),
@@ -288,6 +298,9 @@ pub fn rank_augments(s: &GameState, d: &Dataset) -> Vec<AugmentAdvice> {
             "Tier {} theo bộ dữ liệu; không phải thống kê theo trận.",
             a.tier
         )];
+        if a.tier == "?" {
+            reasons[0] = "Nguồn chưa có tier cho lõi này; không cộng điểm tier.".into();
+        }
         if let Some((best, matched)) = comps
             .iter()
             .map(|advice| {

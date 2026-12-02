@@ -16,6 +16,11 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Test source adapter and cache
+        run: node tests/providers.test.mjs
       - name: Format
         run: cargo fmt --all -- --check
       - name: Test

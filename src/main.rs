@@ -1,7 +1,5 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
-mod ui;
-
 fn main() -> eframe::Result {
     let options = eframe::NativeOptions {
         viewport: eframe::egui::ViewportBuilder::default()
@@ -13,6 +11,6 @@ fn main() -> eframe::Result {
     eframe::run_native(
         "Flex TFT",
         options,
-        Box::new(|cc| Ok(Box::new(ui::FlexApp::new(cc)))),
+        Box::new(|cc| Ok(Box::new(flex_tft::ui::FlexApp::new(cc)))),
     )
 }

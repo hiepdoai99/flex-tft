@@ -1,125 +1,119 @@
 # Flex TFT
 
-Ứng dụng desktop viết bằng **Rust + egui**, hướng tới Windows 10/11 x64. Nhập tình trạng trận để luyện xoay bài, so sánh lõi và cân nhắc giữ máu hoặc tích kinh tế.
+App desktop **Rust + egui** cho Windows 10/11 và bản web dùng chung engine Rust/WebAssembly. Nhập tướng trên bàn, hàng chờ, shop, đồ và lõi để so sánh hướng bài, đổi tướng và kế hoạch kinh tế.
 
-Bản build trong workspace: `dist/FlexTFT-Windows-x64.zip`. Đã chạy 21 kiểm thử, kiểm tra biên dịch tất cả target của host và build release cho `x86_64-pc-windows-gnu`. Đã mở giao diện trên Linux/WSLg để kiểm tra tiếng Việt và bố cục; chưa chạy executable trên Windows thật. Thư mục `dist/` là sản phẩm build được bỏ qua bởi Git.
+**Dữ liệu mặc định hiện là Set 19, patch 19.1**, lấy từ endpoint công khai TFT Flex ngày 02/12/2026: 94 mục tướng/biến thể, 47 tộc hệ, 36 công thức đồ cơ bản, 349 lõi và 10 khung đội hình. Tier là đánh giá của nguồn; điểm app tính không phải xác suất thắng. File `data/demo.json` Set 13 chỉ còn phục vụ kiểm thử dữ liệu mẫu.
 
-**Đây là bản MVP chạy với dữ liệu minh họa Set 13, không phải công cụ meta hiện tại.** Các website tham khảo chưa được kết nối API. Tier, khung bài và tên lõi ví dụ trong `data/demo.json` là nội dung biên soạn để thử engine, không phải số liệu lấy từ các website đó.
+## Chạy thử
 
-## Chạy trên Windows
+- Web công khai: <https://flex-tft-browser-demo.jocundbrook257.chatgpt.site> — không cần đăng nhập.
+- Windows portable: giải nén `dist/FlexTFT-Windows-x64.zip`, mở `FlexTFT/flex-tft.exe`.
+- Bản HTML độc lập: mở `dist/FlexTFT-browser.html` bằng Chrome/Edge. File có sẵn app và snapshot; khi có mạng vẫn kiểm tra API cập nhật.
 
-Nếu có gói `FlexTFT-Windows-x64`, giải nén và mở `flex-tft.exe`. App không cần Node.js, trình duyệt hay tài khoản Riot. Bộ dữ liệu ví dụ được nhúng sẵn trong executable.
+`dist/` là sản phẩm build, không được Git theo dõi. Khi kéo code về máy khác, tự build hoặc lấy artifact `FlexTFT-Windows-x64` của GitHub Actions. Bản Windows được biên dịch chéo từ Linux; chưa được chạy trực tiếp trên Windows thật. File chưa ký số nên Windows có thể yêu cầu xác nhận khi tải về.
 
-Để tự build:
+## Tự build trên Windows
 
-1. Cài Rust từ <https://rustup.rs/>, chọn toolchain MSVC mặc định.
-2. Cài Visual Studio Build Tools với workload **Desktop development with C++** và Windows SDK.
-3. Trong PowerShell tại thư mục dự án:
+Cài [Rust](https://rustup.rs/) với toolchain MSVC, Visual Studio Build Tools (Desktop development with C++) và Windows SDK. Trong PowerShell tại thư mục repo:
 
 ```powershell
 cargo run --locked
 ```
 
-Mở sẵn tình huống ví dụ:
+Mở sẵn tình huống ví dụ theo bộ dữ liệu hiện tại:
 
 ```powershell
 cargo run --locked -- --demo
 ```
 
-Build bản portable:
+Build portable:
 
 ```powershell
 cargo build --release --locked
 ```
 
-File kết quả: `target/release/flex-tft.exe`. Workflow `.github/workflows/windows.yml` kiểm thử, build trên Windows và tạo artifact `FlexTFT-Windows-x64` khi repo được đẩy lên GitHub. Workflow chưa được chạy chỉ bằng việc có file cấu hình trong repo.
+Executable ở `target/release/flex-tft.exe`. Không cần Node.js để chạy hoặc build desktop. Workflow `.github/workflows/windows.yml` chạy các test Rust, test adapter, build trên Windows và tạo artifact khi được GitHub thực thi.
 
-## Cách dùng
+## Cập nhật online
 
-1. Bấm **Mở ví dụ**, hoặc **Trận mới** để nhập từ đầu.
-2. Nhập vòng, cấp, máu, vàng, chuỗi. Chuỗi âm là thua; dương là thắng.
-3. Chọn khu vực **Bàn**, **Chờ** hoặc **Shop** rồi thêm tướng. Dùng `+`/`−` trên thẻ để nhập số sao thực tế. Thao tác nhập dữ liệu không mua/bán tướng và không thay đổi vàng.
-4. Nhập các mảnh đồ **chưa ghép** bằng nút `+`/`−`.
-5. Tab **Lõi nâng cấp**: đánh dấu tối đa 3 lõi được mời, so sánh rồi ghi nhận lõi đã chọn.
-6. Tab **Xoay bài**: xem kế hoạch kinh tế, phương án đổi tướng và các hướng đội hình. Đánh dấu bài bị tranh nếu bạn quan sát thấy trong lobby.
-7. **Áp dụng giả lập** cập nhật bàn trong app: mua tướng shop sẽ trừ vàng và cất tướng bị thay vào hàng chờ; đổi tướng chờ sẽ hoán đổi hai ô. Không điều khiển game. **Hoàn tác** giữ tối đa 30 thay đổi.
-8. Bấm **Lưu trận**. Bản lưu mặc định ở `%APPDATA%\FlexTFT\session.json`. Tab **Dữ liệu** cho phép đổi đường dẫn và mở bản lưu khác. Chỉ thao tác lưu mới ghi file; đóng app không tự lưu các sửa đổi chưa lưu.
+App kiểm tra khi mở và mỗi giờ trong lúc đang chạy. Tab **Dữ liệu** có nút **Cập nhật online ngay** và trạng thái nguồn. Máy chủ có cache tối đa 30 phút, gộp các yêu cầu đồng thời, giới hạn số request tới nguồn và lưu bản hợp lệ gần nhất. Khi nguồn lỗi hoặc mất mạng, dùng snapshot/cache và hiển thị trạng thái dự phòng; không đổi thời gian lấy dữ liệu thành thời gian giả.
 
-## Engine chấm điểm
+Cơ chế cập nhật:
 
-Điểm phù hợp đội hình tối đa 100:
+1. Máy chủ đọc cấu hình Set 19 và patch hiện tại của TFT Flex.
+2. Tải bốn danh mục tướng, đồ, hệ, lõi cùng patch; đọc các khung bài công khai trên trang meta.
+3. Bỏ qua bài/nội dung bị khóa hoặc khác patch. Chỉ nhận board và đồ tham chiếu tới danh mục hợp lệ.
+4. Kiểm tra lại patch sau khi tải để tránh trộn hai phiên bản.
+5. App kiểm tra schema/ID rồi lưu cache. Từ chối dữ liệu cũ hơn bản hiện có.
 
-| Tiêu chí | Điểm tối đa | Ý nghĩa |
-| --- | ---: | --- |
-| Tướng đã có | 30 | Tướng duy nhất trên bàn và hàng chờ thuộc khung bài |
-| Đồ carry ghép được | 25 | Tìm tổ hợp công thức khả thi, mỗi mảnh chỉ dùng một lần |
-| Lõi đã chọn | 10 | Tỷ lệ lõi có tag khớp hướng bài; chưa chọn lõi thì 0 điểm |
-| Kinh tế | 10 | Cấp mục tiêu, kiểu reroll/lên cấp, máu và vàng |
-| Tier của dữ liệu | 15 | S/A/B/C tương ứng 15/12/9/6 điểm |
-| Mức tranh bài | 10 | Trừ 10 điểm nếu người dùng đánh dấu bị tranh |
+Cập nhật cùng patch giữ nguyên bàn nếu các ID vẫn hợp lệ. Khác patch/ID sẽ chờ ở tab **Dữ liệu**; nút **Nạp bản mới và tạo bàn trống** cho phép chọn lúc chuyển. Không tự xóa bàn đang chơi. Bản lưu Set 13 cũ vẫn được giữ trong file/trình duyệt; phiên bản mới mặc định dùng Set 19 và không chuyển tướng giữa hai set.
 
-Tướng trong shop chỉ là khả năng mua, không được tính là sở hữu. Điểm **không phải win rate**, không phải kết quả mô phỏng giao tranh. Khi đầu vào trống, thứ tự chủ yếu do tier và kinh tế; app sẽ nhắc thiếu dữ liệu.
+Cache desktop ở `%APPDATA%\FlexTFT\dataset-cache.json`. Trên web, cache và bản lưu nằm trong localStorage của trình duyệt hiện tại; không gửi bàn đấu lên server, không đồng bộ giữa các máy. HTTPS tới API được dùng để lấy dữ liệu công khai.
 
-Gợi ý thay tướng so sánh một bước từ hàng chờ/shop bằng điểm sức mạnh ước lượng: giá tướng, hệ số sao, mốc tộc hệ và sự cân bằng chống chịu/sát thương. Chỉ hiện thay đổi làm tăng điểm và hợp lệ theo cấp, tiền, số ô. Tướng trùng tên không nhân đôi số lượng tộc hệ. Không tự động đề xuất phá bàn để thua vì chưa biết đối thủ.
+## Nguồn dữ liệu
 
-Lõi được so sánh theo tier dữ liệu, khả năng khớp một hướng bài, kinh tế đầu trận và nhu cầu sức mạnh/sống sót. Tier S không mặc định thắng mọi lựa chọn trong mọi tình huống.
-
-## Dữ liệu theo patch
-
-`data/demo.json` là mẫu đầy đủ của schema phiên bản 1. Có thể sao chép và biên soạn bộ dữ liệu mới rồi nạp tại tab **Dữ liệu**. Không cần biên dịch lại app để nạp JSON bên ngoài.
-
-Các trường chính:
-
-- `set`, `patch`, `updated_at`, `demo`, `notes`: phiên bản và mức độ hoàn thiện của dữ liệu. `updated_at` là ngày biên soạn, không phải bằng chứng đã đồng bộ nguồn.
-- `sources`: tên, URL và trạng thái nguồn; chỉ liệt kê URL không có nghĩa đã lấy được dữ liệu từ nguồn đó.
-- `champions`: ID, tên, giá 1–5, role (`tank`, `ad`, `ap`, `support`), ID tộc hệ.
-- `traits`: ID, tên và các mốc tăng dần. Engine có xử lý riêng Sứ Giả của Set 13 tại ID `emissary`; các hệ có điều kiện đặc biệt khác cần mở rộng engine.
-- `items`: ID, tên, đúng hai mảnh thành phần (`sword`, `bow`, `rod`, `tear`, `vest`, `cloak`, `belt`, `glove`).
-- `augments`: ID, tên, tier S/A/B/C, mô tả, tag và nguồn đánh giá.
-- `comps`: ID, tên, tier, kiểu `reroll`/`fast_8`/`fast_9`, cấp mục tiêu, carry thuộc khung, tướng, 1–3 đồ carry, tag lõi, ghi chú và nguồn.
-
-App kiểm tra ID trùng, tham chiếu không tồn tại, mốc hệ, phạm vi dữ liệu và kích thước JSON tối đa 4 MB trước khi nạp. Nạp dữ liệu lỗi giữ nguyên bàn hiện tại. Nạp thành công tạo bàn mới; bản lưu khác set/patch sẽ bị từ chối. Với dữ liệu tùy chỉnh, mỗi lần mở app cần nạp lại JSON đó trước khi mở bản lưu tương ứng.
-
-## Nguồn và hướng tích hợp
-
-Các nguồn người dùng yêu cầu đã được khảo sát và đưa vào danh mục tham khảo:
-
-- [TFT Flex](https://tftflex.com/vi): khung bài và cách chọn hướng.
-- [LoLCHESS](https://lolchess.gg/?hl=en-us): tra tướng, đồ, tộc hệ và đội hình.
-- [TFT Flow](https://tftflow.com/): các điều kiện chọn hướng bài.
-- [MetaTFT](https://www.metatft.com/): tham khảo thống kê khi có nguồn dữ liệu truy cập được và phù hợp.
-- [Blitz](https://blitz.gg/tft/comps): hướng dẫn đội hình.
-- [TFT Academy](https://tftacademy.com/tierlist/comps): tier và hướng dẫn biên soạn.
-
-Chưa có adapter tải dữ liệu từ sáu nguồn này. Tách dữ liệu tĩnh tướng/đồ/tộc hệ và đánh giá meta: Riot Data Dragon cung cấp metadata; tier, điều kiện xoay bài và đánh giá lõi cần nguồn biên soạn/nguồn thống kê có quyền sử dụng. Mỗi bản nhập nên cố định cùng set, patch và ngày cập nhật, kiểm chứng trước khi bỏ cờ `demo`.
-
-[Chính sách TFT của Riot](https://developer.riotgames.com/docs/tft#game-policy) phân biệt dữ liệu tra cứu với chỉ dẫn thay đổi theo hoạt động trong trận. Bản này là bàn tập nhập tay, chưa có tích hợp game. Nếu phát triển thành overlay tư vấn trực tiếp, cần đối chiếu chính sách và đăng ký sản phẩm với Riot trước khi phát hành; việc nhập thủ công không tự động giải quyết yêu cầu đó.
-
-## Phạm vi hiện tại
-
-Đã có giao diện desktop tiếng Việt, nhập bàn/hàng chờ/shop và số sao, mảnh đồ, chọn lõi, xếp hạng hướng bài, đổi tướng giả lập, kế hoạch kinh tế, đánh dấu tranh bài, hoàn tác và lưu/mở JSON.
-
-Chưa có dữ liệu meta thật của patch hiện tại, tự đồng bộ, OCR, overlay, đọc client, ghép sao tự động, vật phẩm đã ghép/đang gắn, ấn/đồ đặc biệt, vị trí bàn, đánh giá kỹ năng riêng từng tướng, mô phỏng đối thủ hoặc xác suất roll. Nút tăng sao dùng để nhập thực trạng, không mô phỏng việc tiêu thụ bản sao.
-
-## Cấu trúc và kiểm thử
+Adapter hiện hoạt động với các endpoint **công khai, không có token** mà frontend [TFT Flex](https://tftflex.com/vi) sử dụng:
 
 ```text
-src/model.rs       Schema dữ liệu và trạng thái trận
-src/data.rs        Dữ liệu nhúng, kiểm tra schema và tính nhất quán
-src/engine.rs      Chấm bài, ghép đồ, lõi, đổi tướng và kinh tế
-src/storage.rs     Đọc/ghi JSON, giới hạn file, bản ghi tạm và backup
-src/ui.rs          Giao diện egui
-src/main.rs        Điểm vào desktop
-data/demo.json     Bộ dữ liệu minh họa có thể thay thế
-tests/advisor.rs   Kiểm thử các quy tắc tư vấn và lưu trữ
+GET /api/our-meta
+GET /api/latest-patch-by-set/set-19
+GET /api/all-champions-by-patch/{version}
+GET /api/all-items-by-patch/{version}
+GET /api/all-traits-by-patch/{version}
+GET /api/all-augments-by-patch/{version}
+GET /api/find-post-by-slug/{public_slug}
 ```
+
+`{version}` là chuỗi như `19.1`, không phải ID bản ghi. App không gọi API quản trị, không dùng tài khoản, không xử lý nội dung guide bị khóa. Đây là API frontend không có cam kết ổn định; khi đổi schema/không còn truy cập được, adapter giữ bản gần nhất.
+
+Bảng tier lõi đọc từ dữ liệu curation được trả công khai cùng bài, giữ nguyên **S/A+/A/B+/B/C/D**. Có 347/349 lõi được nguồn đánh giá trong snapshot đầu; hai lõi còn lại có tier `?`, không được tự gán tier. Nhóm kinh tế/AD/AP/chiến đấu được app phân loại từ mô tả, là heuristic độc lập với tier nguồn.
+
+[TFT Flow](https://tftflow.com/) cũng đọc được các file danh mục và đội hình Set 19 dưới dạng `Object.assign(window.…, {JSON})` trong JavaScript công khai. Đã khảo sát và đối chiếu; adapter hiện dùng TFT Flex để có tiếng Việt và giữ thống nhất nguồn/patch. Không thực thi JavaScript tải từ nguồn trong crawler.
+
+JSON `latest` và `pbe` của [CommunityDragon](https://raw.communitydragon.org/latest/cdragon/tft/) được kiểm tra ngày 02/12/2026 chưa có Set 19, nên không dùng để dựng snapshot này. [Riot Data Dragon](https://developer.riotgames.com/docs/tft#data-dragon) là metadata, không cung cấp tier meta cho app. MetaTFT/LoLCHESS/Blitz/TFT Academy chưa có adapter hoạt động trong repo này; không được ghi là đã đồng bộ.
+
+API nguồn ghi patch `19.1` là live (`is_pbe: false`), nhưng một số URL asset/metadata vẫn mang nhãn PBE. App hiển thị điểm này trong ghi chú; chưa xác minh thông số bằng client game thực tế.
+
+## Cách nhập trận
+
+1. Nhập vòng, cấp, máu, vàng, chuỗi. Chuỗi âm là thua, dương là thắng.
+2. Chọn **Bàn**, **Chờ**, **Shop**, rồi thêm tướng; nhập sao bằng `+`/`−`. Việc nhập không trừ vàng.
+3. Nhập các mảnh đồ chưa ghép. MVP chưa tính đồ đã ghép/đang gắn, ấn và đồ đặc biệt như tài nguyên sở hữu. Hai biến thể Akali được ghi riêng; di chuột vào tên tướng để xem điều kiện mở khóa nếu có.
+4. Tab **Lõi nâng cấp** có tìm kiếm tên/ID; chọn tối đa ba lõi đang được mời rồi ghi nhận lựa chọn.
+5. Xem các hướng bài, đồ ghép được, khả năng đổi tướng và đánh dấu bài bị tranh.
+6. **Áp dụng giả lập** sửa bàn trong app, trừ vàng mua shop và cất tướng bị thay vào hàng chờ; không điều khiển game.
+7. **Lưu trận** mới ghi bản lưu; app không tự lưu sửa đổi chưa lưu. **Hoàn tác** giữ tối đa 30 thay đổi.
+
+## Giới hạn điểm tư vấn
+
+Điểm đội hình tối đa 100: tướng đã có 30, đồ ghép được 25, lõi phù hợp 10, kinh tế 10, tier nguồn 15, không bị tranh 10. Không tính tướng shop là đã sở hữu; mỗi mảnh đồ chỉ dùng một lần trong tổ hợp ghép đồ. Tier `?` được 0 điểm tier.
+
+So sánh thay tướng dùng giá, sao, mốc hệ và cân bằng tuyến trước/sát thương. Đây không phải mô phỏng kỹ năng, đồ gắn, vị trí, đối thủ hoặc xác suất roll. Hướng reroll/lên cấp của các khung nhập được suy ra từ carry/cấp, không sao chép nguyên hướng dẫn chiến thuật của nguồn. Các khung nguồn có ấn/đồ đặc biệt được cảnh báo để người chơi kiểm tra điều kiện.
+
+Bản hiện tại vẫn nhập thủ công, chưa OCR, đọc client, overlay, ghép sao tự động hoặc thao tác trong game. Khi phát triển tích hợp game, đối chiếu [chính sách TFT của Riot](https://developer.riotgames.com/docs/tft#game-policy) và đăng ký sản phẩm theo yêu cầu của nền tảng.
+
+## Phát triển và kiểm thử
 
 ```sh
-cargo test --no-default-features --locked
+cargo test --locked
 cargo check --all-targets --locked
 cargo fmt --all -- --check
+node tests/providers.test.mjs
 ```
 
-Trên Linux cần môi trường đồ họa, thư viện X11, OpenGL và xkbcommon để mở cửa sổ. Phần engine có thể kiểm thử không cần GUI bằng `--no-default-features`.
+Test adapter dùng fixture công khai đã rút gọn, không gọi mạng. Để tự làm mới snapshot trước khi build, cần Node.js 22+ và mạng:
 
-App nhúng DejaVu Sans để hiển thị tiếng Việt nhất quán; giấy phép font nằm ở `assets/DejaVuSans-LICENSE.txt`. Khi phân phối executable, kèm thông báo giấy phép font như trong gói portable.
+```sh
+node scripts/sync-data.mjs
+```
+
+Build web cần `wasm32-unknown-unknown`, `wasm-bindgen-cli` đúng phiên bản `0.2.130` trong Cargo.lock và Node.js:
+
+```sh
+bash scripts/build-browser.sh
+node scripts/build-site.mjs
+```
+
+`browser-preview/web/` chứa shell và WASM. `browser-preview/server/` chứa adapter/cache dùng chung cho Node CLI và Worker. Script build Site đóng gói Worker ESM vào `browser-preview/dist/server/index.js`, giữ nguyên Site ID và audience; web/API dùng cùng origin. API trả CORS cho desktop và file HTML độc lập. `node scripts/preview-site.mjs` chạy bản Worker cục bộ tại `http://127.0.0.1:8765` để QA.
+
+App nhúng DejaVu Sans để hiển thị tiếng Việt. Khi phân phối executable, kèm `assets/DejaVuSans-LICENSE.txt`.

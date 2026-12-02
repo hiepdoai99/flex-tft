@@ -3,6 +3,56 @@ use std::collections::BTreeSet;
 
 pub const MAX_JSON_BYTES: u64 = 4 * 1024 * 1024;
 
+pub fn current_dataset() -> Dataset {
+    let data: Dataset =
+        serde_json::from_str(include_str!("../data/set19.json")).expect("bundled Set 19 JSON");
+    validate_dataset(&data).expect("valid bundled Set 19 dataset");
+    data
+}
+
+pub fn parse_dataset(text: &str) -> Result<Dataset, String> {
+    if text.len() as u64 > MAX_JSON_BYTES {
+        return Err("JSON lớn hơn 4 MB".into());
+    }
+    let data = serde_json::from_str(text).map_err(|e| format!("JSON không hợp lệ: {e}"))?;
+    validate_dataset(&data)?;
+    Ok(data)
+}
+
+pub fn patch_key(patch: &str) -> Option<(u16, u16, String)> {
+    let (major, rest) = patch.split_once('.')?;
+    let digits: String = rest.chars().take_while(char::is_ascii_digit).collect();
+    if digits.is_empty() {
+        return None;
+    }
+    let suffix = rest.strip_prefix(&digits)?;
+    if suffix.len() > 1 || !suffix.chars().all(|c| c.is_ascii_lowercase()) {
+        return None;
+    }
+    Some((major.parse().ok()?, digits.parse().ok()?, suffix.into()))
+}
+
+pub fn is_older(incoming: &Dataset, current: &Dataset) -> bool {
+    if incoming.set != current.set {
+        return false;
+    }
+    match (patch_key(&incoming.patch), patch_key(&current.patch)) {
+        (Some(a), Some(b)) => a < b || (a == b && incoming.updated_at < current.updated_at),
+        _ => false,
+    }
+}
+
+pub fn preferred_dataset(cached: Option<Dataset>) -> Dataset {
+    let bundled = current_dataset();
+    cached
+        .filter(|d| !d.demo && d.set == bundled.set && !is_older(d, &bundled))
+        .unwrap_or(bundled)
+}
+
+fn valid_tier(tier: &str) -> bool {
+    ["S", "A+", "A", "B+", "B", "C", "D", "?"].contains(&tier)
+}
+
 pub fn demo_dataset() -> Dataset {
     let data: Dataset =
         serde_json::from_str(include_str!("../data/demo.json")).expect("bundled JSON");
@@ -67,7 +117,7 @@ pub fn validate_dataset(d: &Dataset) -> Result<(), String> {
     unique_ids(d.augments.iter().map(|x| x.id.as_str()), "Lõi")?;
     unique_ids(d.comps.iter().map(|x| x.id.as_str()), "Đội hình")?;
     for c in &d.champions {
-        if !(1..=5).contains(&c.cost)
+        if !(1..=7).contains(&c.cost)
             || c.name.trim().is_empty()
             || c.traits.iter().any(|t| !traits.contains(t))
         {
@@ -84,8 +134,8 @@ pub fn validate_dataset(d: &Dataset) -> Result<(), String> {
         }
     }
     for a in &d.augments {
-        if !["S", "A", "B", "C"].contains(&a.tier.as_str()) || a.source.trim().is_empty() {
-            return Err(format!("Lõi {}: cần tier S/A/B/C và nguồn", a.id));
+        if !valid_tier(&a.tier) || a.source.trim().is_empty() {
+            return Err(format!("Lõi {}: cần tier S/A+/A/B+/B/C/D/? và nguồn", a.id));
         }
     }
     for c in &d.comps {
@@ -95,7 +145,7 @@ pub fn validate_dataset(d: &Dataset) -> Result<(), String> {
             || c.items.is_empty()
             || c.items.len() > 3
             || !["reroll", "fast_8", "fast_9"].contains(&c.style.as_str())
-            || !["S", "A", "B", "C"].contains(&c.tier.as_str())
+            || !valid_tier(&c.tier)
             || c.source.trim().is_empty()
         {
             return Err(format!(

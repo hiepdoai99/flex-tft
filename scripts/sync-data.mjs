@@ -1,0 +1,10 @@
+import fs from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+import path from 'node:path';
+import {fetchDataset} from '../browser-preview/server/providers.mjs';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const target=path.join(root,'data/set19.json');
+const data=await fetchDataset();
+await fs.writeFile(target+'.tmp',JSON.stringify(data,null,2)+'\n');
+await fs.rename(target+'.tmp',target);
+console.log(JSON.stringify({set:data.set,patch:data.patch,updated_at:data.updated_at,champions:data.champions.length,traits:data.traits.length,items:data.items.length,augments:data.augments.length,comps:data.comps.length}));

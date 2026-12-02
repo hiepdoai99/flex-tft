@@ -1,0 +1,5427 @@
+{
+  "schema_version": 1,
+  "set": "Set 19",
+  "patch": "19.1",
+  "updated_at": "2026-12-02T09:17:22.911Z",
+  "demo": false,
+  "notes": "Dữ liệu đọc từ endpoint công khai TFT Flex, cùng patch 19.1. Tier do nguồn biên soạn; không phải win rate. Nhóm lõi và hướng kinh tế là suy luận từ mô tả/khung. Bỏ qua 0 bài không đủ dữ liệu. Nguồn metadata có đường dẫn asset PBE; chưa đối chiếu trực tiếp client game.",
+  "sources": [
+    {
+      "name": "TFT Flex · API công khai",
+      "url": "https://tftflex.com/api/latest-patch-by-set/set-19",
+      "status": "Đã tải 19.1 · 2026-12-02T09:17:22.911Z"
+    },
+    {
+      "name": "TFT Flex · đội hình và tier lõi",
+      "url": "https://tftflex.com/vi",
+      "status": "10 khung công khai · 347 lõi có tier; không dùng guide bị khóa"
+    },
+    {
+      "name": "TFT Flow · đối chiếu",
+      "url": "https://tftflow.com/",
+      "status": "Đã khảo sát dữ liệu Set 19; không trộn vào snapshot TFT Flex"
+    }
+  ],
+  "champions": [
+    {
+      "id": "DA_19_Ahri",
+      "name": "Ahri",
+      "cost": 4,
+      "role": "ap",
+      "traits": [
+        "DA_KDA19",
+        "DA_Choreographer19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_AkaliKDA19",
+      "name": "Akali · K/DA",
+      "cost": 5,
+      "role": "ad",
+      "traits": [
+        "DA_KDA19"
+      ],
+      "unlock_condition": "12 cấp sao K/DA khác nhau khi chưa mở khóa Akali True Damage."
+    },
+    {
+      "id": "DA_Akali_TrueDamage19",
+      "name": "Akali · True Damage",
+      "cost": 5,
+      "role": "ap",
+      "traits": [
+        "DA_TrueDamage19",
+        "DA_Akali_TrueDamage19_UniqueTrait"
+      ],
+      "unlock_condition": "Kiếm 375 Bling True Damage khi chưa mở khóa Akali K/DA."
+    },
+    {
+      "id": "DA_Alistar19",
+      "name": "Alistar",
+      "cost": 4,
+      "role": "tank",
+      "traits": [
+        "DA_Alistar19_UniqueTrait"
+      ],
+      "unlock_condition": "Một Giáp Lưới trên tướng Thuật Sư hoặc Xạ Thủ."
+    },
+    {
+      "id": "DA_Alune19",
+      "name": "Alune",
+      "cost": 4,
+      "role": "ap",
+      "traits": [
+        "DA_Heartsteel19",
+        "DA_Manager19",
+        "DA_Prodigy19"
+      ],
+      "unlock_condition": "4 tướng Heartsteel hoặc Phi Thường khác nhau."
+    },
+    {
+      "id": "DA_Amumu19",
+      "name": "Amumu",
+      "cost": 3,
+      "role": "tank",
+      "traits": [
+        "DA_Amumu19_UniqueTrait"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_Annie19",
+      "name": "Annie",
+      "cost": 2,
+      "role": "tank",
+      "traits": [
+        "DA_IonicSpark19",
+        "DA_Arcanist19",
+        "DA_Juggernaut19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_Aphelios19",
+      "name": "Aphelios",
+      "cost": 5,
+      "role": "ad",
+      "traits": [
+        "DA_Heartsteel19"
+      ],
+      "unlock_condition": "Alune hoặc Yone X sao."
+    },
+    {
+      "id": "DA_Ashe19",
+      "name": "Ashe",
+      "cost": 2,
+      "role": "ad",
+      "traits": [
+        "DA_OceanSong19",
+        "DA_Swiftstriker19"
+      ],
+      "unlock_condition": "Một tướng Beach Pop có 2 trang bị."
+    },
+    {
+      "id": "DA_Aurora19",
+      "name": "Aurora",
+      "cost": 4,
+      "role": "ap",
+      "traits": [
+        "DA_IonicSpark19",
+        "DA_Renegade19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_Bard19",
+      "name": "Bard",
+      "cost": 3,
+      "role": "ap",
+      "traits": [
+        "DA_Jazz19",
+        "DA_Swiftstriker19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_BaronNashor19",
+      "name": "Baron Nashor",
+      "cost": 7,
+      "role": "ad",
+      "traits": [
+        "DA_BaronNashor19_UniqueTrait"
+      ],
+      "unlock_condition": "Thu thập đủ 5 thành viên ban nhạc của Baron.\nGây 60000 sát thương bằng Malzahar mạnh nhất."
+    },
+    {
+      "id": "DA_Braum19",
+      "name": "Braum",
+      "cost": 3,
+      "role": "tank",
+      "traits": [
+        "DA_Illbeats19",
+        "DA_Juggernaut19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_Briar19",
+      "name": "Briar",
+      "cost": 3,
+      "role": "ad",
+      "traits": [
+        "DA_IonicSpark19",
+        "DA_Mosher19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_Camille19",
+      "name": "Camille",
+      "cost": 2,
+      "role": "ad",
+      "traits": [
+        "DA_DemonVision19",
+        "DA_Mosher19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_DrMundo19",
+      "name": "Dr. Mundo",
+      "cost": 5,
+      "role": "tank",
+      "traits": [
+        "DA_DrMundo19_UniqueTrait",
+        "DA_Manager19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_Draven19",
+      "name": "Draven",
+      "cost": 3,
+      "role": "ad",
+      "traits": [
+        "DA_Illbeats19",
+        "DA_Trickshot19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_Ekko19",
+      "name": "Ekko",
+      "cost": 3,
+      "role": "tank",
+      "traits": [
+        "DA_TrueDamage19",
+        "DA_Juggernaut19",
+        "DA_Prodigy19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_Elise19",
+      "name": "Elise",
+      "cost": 1,
+      "role": "tank",
+      "traits": [
+        "DA_IonicSpark19",
+        "DA_Frontman19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_Evelynn19",
+      "name": "Evelynn",
+      "cost": 3,
+      "role": "ap",
+      "traits": [
+        "DA_KDA19",
+        "DA_Renegade19"
+      ],
+      "unlock_condition": "3 tướng K/DA hoặc Ngoại Đạo."
+    },
+    {
+      "id": "DA_Ezreal19",
+      "name": "Ezreal",
+      "cost": 2,
+      "role": "ad",
+      "traits": [
+        "DA_Heartsteel19",
+        "DA_Encore19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_Galio19",
+      "name": "Galio",
+      "cost": 3,
+      "role": "tank",
+      "traits": [
+        "DA_Jazz19",
+        "DA_Frontman19"
+      ],
+      "unlock_condition": "Kích hoạt 2 trong số Vệ Sĩ, Dũng Sĩ hoặc Trưởng Nhóm."
+    },
+    {
+      "id": "DA_Garen19",
+      "name": "Garen",
+      "cost": 4,
+      "role": "tank",
+      "traits": [
+        "DA_Garen19_UniqueTrait",
+        "DA_Choreographer19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_Gnar19",
+      "name": "Gnar",
+      "cost": 1,
+      "role": "ap",
+      "traits": [
+        "DA_Pentakill19",
+        "DA_Trickshot19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_Gragas19",
+      "name": "Gragas",
+      "cost": 2,
+      "role": "tank",
+      "traits": [
+        "DA_KDA19",
+        "DA_Juggernaut19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_Graves19",
+      "name": "Graves",
+      "cost": 4,
+      "role": "ad",
+      "traits": [
+        "DA_OceanSong19",
+        "DA_Renegade19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_Gwen19",
+      "name": "Gwen",
+      "cost": 5,
+      "role": "ap",
+      "traits": [
+        "DA_IonicSpark19",
+        "DA_Gwen19_UniqueTrait"
+      ],
+      "unlock_condition": "Khán giả Nỏ Sét cổ vũ 250 lần."
+    },
+    {
+      "id": "DA_Illaoi19",
+      "name": "Illaoi",
+      "cost": 2,
+      "role": "tank",
+      "traits": [
+        "DA_Illbeats19",
+        "DA_Frontman19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_Janna19",
+      "name": "Janna",
+      "cost": 5,
+      "role": "ap",
+      "traits": [
+        "DA_Heavenscale19",
+        "DA_Janna19_UniqueTrait",
+        "DA_Prodigy19"
+      ],
+      "unlock_condition": "Nhận 20 tiền lãi khi có Xayah trên sân."
+    },
+    {
+      "id": "DA_Jax19",
+      "name": "Jax",
+      "cost": 2,
+      "role": "ap",
+      "traits": [
+        "DA_EDM19",
+        "DA_Bodyguard19",
+        "DA_Swiftstriker19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_Jhin19",
+      "name": "Jhin",
+      "cost": 4,
+      "role": "ad",
+      "traits": [
+        "DA_Virtuosos19",
+        "DA_Encore19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_Jinx19",
+      "name": "Jinx",
+      "cost": 4,
+      "role": "ad",
+      "traits": [
+        "DA_IonicSpark19",
+        "DA_Hitmaker19"
+      ],
+      "unlock_condition": "3 trang bị trên một tướng Nỏ Sét hoặc Hitmaker."
+    },
+    {
+      "id": "DA_KSante19",
+      "name": "K'Sante",
+      "cost": 3,
+      "role": "tank",
+      "traits": [
+        "DA_Heartsteel19",
+        "DA_Bodyguard19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_Kaisa19",
+      "name": "Kai'Sa",
+      "cost": 3,
+      "role": "ad",
+      "traits": [
+        "DA_KDA19",
+        "DA_Trickshot19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_Karthus19",
+      "name": "Karthus",
+      "cost": 2,
+      "role": "ap",
+      "traits": [
+        "DA_Pentakill19",
+        "DA_Arcanist19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_Katarina19",
+      "name": "Katarina",
+      "cost": 1,
+      "role": "ap",
+      "traits": [
+        "DA_Virtuosos19",
+        "DA_Mosher19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_Kayle19",
+      "name": "Kayle",
+      "cost": 4,
+      "role": "ap",
+      "traits": [
+        "DA_Pentakill19",
+        "DA_Swiftstriker19"
+      ],
+      "unlock_condition": "4 tướng Pentakill hoặc Tốc Kích khác nhau."
+    },
+    {
+      "id": "DA_Kayn19",
+      "name": "Kayn",
+      "cost": 1,
+      "role": "ad",
+      "traits": [
+        "DA_Heartsteel19",
+        "DA_Mosher19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_Kennen19",
+      "name": "Kennen",
+      "cost": 1,
+      "role": "tank",
+      "traits": [
+        "DA_TrueDamage19",
+        "DA_Bodyguard19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_Kobuko19",
+      "name": "Kobuko",
+      "cost": 1,
+      "role": "tank",
+      "traits": [
+        "DA_GlitterBomb19",
+        "DA_Frontman19"
+      ],
+      "unlock_condition": "Ziggs 2 sao với 1 trang bị."
+    },
+    {
+      "id": "DA_LeeSin19",
+      "name": "Lee Sin",
+      "cost": 5,
+      "role": "ad",
+      "traits": [
+        "DA_Heavenscale19"
+      ],
+      "unlock_condition": "Gây 40 sát thương lên người chơi khi có Xayah trên sân."
+    },
+    {
+      "id": "DA_Leona19",
+      "name": "Leona",
+      "cost": 4,
+      "role": "tank",
+      "traits": [
+        "DA_KDA19",
+        "DA_Bodyguard19",
+        "DA_Manager19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_Lillia19",
+      "name": "Lillia",
+      "cost": 1,
+      "role": "tank",
+      "traits": [
+        "DA_KDA19",
+        "DA_Bodyguard19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_Locke19",
+      "name": "Locke",
+      "cost": 4,
+      "role": "ap",
+      "traits": [
+        "DA_DemonVision19",
+        "DA_Swiftstriker19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_Lucian19",
+      "name": "Lucian",
+      "cost": 2,
+      "role": "ad",
+      "traits": [
+        "DA_Jazz19",
+        "DA_Hitmaker19",
+        "DA_Encore19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_Lulu19",
+      "name": "Lulu",
+      "cost": 2,
+      "role": "ap",
+      "traits": [
+        "DA_GlitterBomb19",
+        "DA_Choreographer19"
+      ],
+      "unlock_condition": "Các tướng Hyperpop dùng kỹ năng 10 lần khi tộc đang kích hoạt."
+    },
+    {
+      "id": "DA_Lux19",
+      "name": "Lux",
+      "cost": 2,
+      "role": "ap",
+      "traits": [
+        "DA_IonicSpark19",
+        "DA_Prodigy19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_Malzahar19",
+      "name": "Malzahar",
+      "cost": 3,
+      "role": "ap",
+      "traits": [
+        "DA_Malzahar19_UniqueTrait",
+        "DA_Prodigy19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_Mel19",
+      "name": "Mel",
+      "cost": 4,
+      "role": "ap",
+      "traits": [
+        "DA_RnB19",
+        "DA_Arcanist19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_MissFortune19",
+      "name": "Miss Fortune",
+      "cost": 5,
+      "role": "ad",
+      "traits": [
+        "DA_MissFortune19_UniqueTrait",
+        "DA_Hitmaker19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_Mordekaiser19",
+      "name": "Mordekaiser",
+      "cost": 5,
+      "role": "ap",
+      "traits": [
+        "DA_Pentakill19"
+      ],
+      "unlock_condition": "10 cấp sao Pentakill khác nhau."
+    },
+    {
+      "id": "DA_Nasus19",
+      "name": "Nasus",
+      "cost": 2,
+      "role": "tank",
+      "traits": [
+        "DA_Virtuosos19",
+        "DA_Bodyguard19"
+      ],
+      "unlock_condition": "Một tướng Cổ Điển có 2 trang bị."
+    },
+    {
+      "id": "DA_Neeko19",
+      "name": "Neeko",
+      "cost": 1,
+      "role": "ap",
+      "traits": [
+        "DA_KDA19",
+        "DA_Encore19",
+        "DA_Prodigy19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_Nidalee19",
+      "name": "Nidalee",
+      "cost": 5,
+      "role": "ap",
+      "traits": [
+        "DA_Nidalee19_UniqueTrait",
+        "DA_Choreographer19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_Nunu19",
+      "name": "Nunu & Willump",
+      "cost": 5,
+      "role": "ap",
+      "traits": [
+        "DA_Nunu19_UniqueTrait",
+        "DA_Frontman19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_Olaf19",
+      "name": "Olaf",
+      "cost": 1,
+      "role": "tank",
+      "traits": [
+        "DA_Pentakill19",
+        "DA_DemonVision19",
+        "DA_Juggernaut19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_Pyke19",
+      "name": "Pyke",
+      "cost": 5,
+      "role": "ad",
+      "traits": [
+        "DA_DemonVision19",
+        "DA_Renegade19"
+      ],
+      "unlock_condition": "Có từ 85 vàng trở lên khi kết thúc giao tranh."
+    },
+    {
+      "id": "DA_Qiyana19",
+      "name": "Qiyana",
+      "cost": 2,
+      "role": "ad",
+      "traits": [
+        "DA_TrueDamage19",
+        "DA_Renegade19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_Rakan19",
+      "name": "Rakan",
+      "cost": 7,
+      "role": "ap",
+      "traits": [
+        "DA_Rakan19_UniqueTrait",
+        "DA_Choreographer19"
+      ],
+      "unlock_condition": "Thắng 4 trận liên tiếp từ cấp 8 trở lên.\nThua 3 trận liên tiếp từ cấp 8 trở lên."
+    },
+    {
+      "id": "DA_Rell19",
+      "name": "Rell",
+      "cost": 5,
+      "role": "tank",
+      "traits": [
+        "DA_RnB19",
+        "DA_Rell19_UniqueTrait"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_RenataGlasc19",
+      "name": "Renata Glasc",
+      "cost": 2,
+      "role": "ap",
+      "traits": [
+        "DA_Virtuosos19",
+        "DA_Choreographer19"
+      ],
+      "unlock_condition": "2 trang bị trên một tướng Cổ Điển hoặc Biên Đạo."
+    },
+    {
+      "id": "DA_Renekton19",
+      "name": "Renekton",
+      "cost": 2,
+      "role": "tank",
+      "traits": [
+        "DA_OceanSong19",
+        "DA_Frontman19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_Samira19",
+      "name": "Samira",
+      "cost": 2,
+      "role": "ad",
+      "traits": [
+        "DA_Virtuosos19",
+        "DA_Renegade19",
+        "DA_Trickshot19"
+      ],
+      "unlock_condition": "2 trang bị trên một tướng Cổ Điển, Ngoại Đạo hoặc Xạ Thuật Sư."
+    },
+    {
+      "id": "DA_Senna19",
+      "name": "Senna",
+      "cost": 3,
+      "role": "ad",
+      "traits": [
+        "DA_TrueDamage19",
+        "DA_Hitmaker19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_Seraphine19_Indie",
+      "name": "Seraphine",
+      "cost": 2,
+      "role": "ap",
+      "traits": [
+        "DA_Seraphine19_IndieTrait"
+      ],
+      "unlock_condition": "Đổi tướng 4 lần trước vòng đi chợ giai đoạn 2."
+    },
+    {
+      "id": "DA_Sett19",
+      "name": "Sett",
+      "cost": 1,
+      "role": "tank",
+      "traits": [
+        "DA_Heartsteel19",
+        "DA_Frontman19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_Shyvana19",
+      "name": "Shyvana",
+      "cost": 4,
+      "role": "tank",
+      "traits": [
+        "DA_IonicSpark19",
+        "DA_Frontman19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_Smeech19",
+      "name": "Smeech",
+      "cost": 7,
+      "role": "ad",
+      "traits": [
+        "DA_Jazz19",
+        "DA_Mosher19"
+      ],
+      "unlock_condition": "Kích hoạt từ 8 tộc hệ không độc nhất trở lên."
+    },
+    {
+      "id": "DA_Sona19",
+      "name": "Sona",
+      "cost": 7,
+      "role": "ap",
+      "traits": [
+        "DA_Sona19_UniqueTrait",
+        "DA_Collab19"
+      ],
+      "unlock_condition": "Các tướng Collab được truyền cảm hứng 15 lần."
+    },
+    {
+      "id": "DA_Swain19",
+      "name": "Swain",
+      "cost": 3,
+      "role": "tank",
+      "traits": [
+        "DA_DemonVision19",
+        "DA_Arcanist19",
+        "DA_Frontman19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_Syndra19",
+      "name": "Syndra",
+      "cost": 3,
+      "role": "ap",
+      "traits": [
+        "DA_OceanSong19",
+        "DA_Choreographer19"
+      ],
+      "unlock_condition": "5 cấp sao khác nhau của Beach Pop hoặc Biên Đạo."
+    },
+    {
+      "id": "DA_Taliyah19",
+      "name": "Taliyah",
+      "cost": 5,
+      "role": "ap",
+      "traits": [
+        "DA_OceanSong19",
+        "DA_Encore19"
+      ],
+      "unlock_condition": "Mỗi mức giá có một tướng bắt đầu trên ô Beach Pop."
+    },
+    {
+      "id": "DA_Taric19",
+      "name": "Taric",
+      "cost": 1,
+      "role": "tank",
+      "traits": [
+        "DA_OceanSong19",
+        "DA_Juggernaut19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_Teemo19",
+      "name": "Teemo",
+      "cost": 5,
+      "role": "ap",
+      "traits": [
+        "DA_GlitterBomb19",
+        "DA_Teemo19_UniqueTrait"
+      ],
+      "unlock_condition": "Thu thập 900 Hype của Hyperpop."
+    },
+    {
+      "id": "DA_Thresh19",
+      "name": "Thresh",
+      "cost": 4,
+      "role": "tank",
+      "traits": [
+        "DA_Virtuosos19",
+        "DA_Frontman19"
+      ],
+      "unlock_condition": "Kẻ địch bị Cổ Điển Mê Hoặc tổng cộng 300 giây."
+    },
+    {
+      "id": "DA_Tibbers19",
+      "name": "Tibbers",
+      "cost": 3,
+      "role": "tank",
+      "traits": [
+        "DA_IonicSpark19",
+        "DA_Bodyguard19"
+      ],
+      "unlock_condition": "Annie 2 sao với 1 trang bị."
+    },
+    {
+      "id": "DA_Tristana19",
+      "name": "Tristana",
+      "cost": 2,
+      "role": "ad",
+      "traits": [
+        "DA_GlitterBomb19",
+        "DA_Hitmaker19"
+      ],
+      "unlock_condition": "Hạ gục X lần khi Hyperpop đang kích hoạt."
+    },
+    {
+      "id": "DA_TwistedFate19",
+      "name": "Twisted Fate",
+      "cost": 5,
+      "role": "ap",
+      "traits": [
+        "DA_TwistedFate19_UniqueTrait",
+        "DA_Trickshot19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_Varus19",
+      "name": "Varus",
+      "cost": 1,
+      "role": "ad",
+      "traits": [
+        "DA_DemonVision19",
+        "DA_Encore19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_Vayne19",
+      "name": "Vayne",
+      "cost": 4,
+      "role": "ad",
+      "traits": [
+        "DA_DemonVision19",
+        "DA_Trickshot19"
+      ],
+      "unlock_condition": "Ra sân Rock trong 3 vòng đấu."
+    },
+    {
+      "id": "DA_Vi19",
+      "name": "Vi",
+      "cost": 5,
+      "role": "ad",
+      "traits": [
+        "DA_EDM19",
+        "DA_Juggernaut19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_Viego19",
+      "name": "Viego",
+      "cost": 3,
+      "role": "ad",
+      "traits": [
+        "DA_Pentakill19",
+        "DA_Choreographer19",
+        "DA_Mosher19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_Vladimir19",
+      "name": "Vladimir",
+      "cost": 5,
+      "role": "ap",
+      "traits": [
+        "DA_Virtuosos19",
+        "DA_Arcanist19"
+      ],
+      "unlock_condition": "Chỉ có 1 tướng ở hai hàng đầu của bàn cờ."
+    },
+    {
+      "id": "DA_Wukong19",
+      "name": "Ngộ Không",
+      "cost": 4,
+      "role": "tank",
+      "traits": [
+        "DA_Heavenscale19"
+      ],
+      "unlock_condition": "Đồng minh gây 25000 sát thương khi có Xayah trên sân."
+    },
+    {
+      "id": "DA_Xayah19",
+      "name": "Xayah",
+      "cost": 4,
+      "role": "ad",
+      "traits": [
+        "DA_Heavenscale19",
+        "DA_Hitmaker19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_Yasuo19",
+      "name": "Yasuo",
+      "cost": 4,
+      "role": "ad",
+      "traits": [
+        "DA_TrueDamage19",
+        "DA_Mosher19"
+      ],
+      "unlock_condition": "7 cấp sao của các tướng True Damage và Đồ Tể."
+    },
+    {
+      "id": "DA_Yone19",
+      "name": "Yone",
+      "cost": 4,
+      "role": "ad",
+      "traits": [
+        "DA_Heartsteel19",
+        "DA_Mosher19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_Yorick19",
+      "name": "Yorick",
+      "cost": 4,
+      "role": "tank",
+      "traits": [
+        "DA_Pentakill19",
+        "DA_Juggernaut19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_Yunara19",
+      "name": "Yunara",
+      "cost": 1,
+      "role": "ad",
+      "traits": [
+        "DA_IonicSpark19",
+        "DA_Swiftstriker19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_Yuumi19",
+      "name": "Yuumi",
+      "cost": 4,
+      "role": "ap",
+      "traits": [
+        "DA_Illbeats19",
+        "DA_Encore19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_Zac19",
+      "name": "Zac",
+      "cost": 4,
+      "role": "tank",
+      "traits": [
+        "DA_OceanSong19",
+        "DA_Juggernaut19"
+      ],
+      "unlock_condition": "5 tướng Beach Pop hoặc Dũng Sĩ khác nhau."
+    },
+    {
+      "id": "DA_Zeri19",
+      "name": "Zeri",
+      "cost": 5,
+      "role": "ad",
+      "traits": [
+        "DA_Zeri19_UniqueTrait",
+        "DA_Swiftstriker19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_Ziggs19",
+      "name": "Ziggs",
+      "cost": 1,
+      "role": "ap",
+      "traits": [
+        "DA_GlitterBomb19",
+        "DA_Arcanist19",
+        "DA_Swiftstriker19"
+      ],
+      "unlock_condition": null
+    },
+    {
+      "id": "DA_Zoe19",
+      "name": "Zoe",
+      "cost": 1,
+      "role": "ap",
+      "traits": [
+        "DA_OceanSong19",
+        "DA_Arcanist19"
+      ],
+      "unlock_condition": null
+    }
+  ],
+  "traits": [
+    {
+      "id": "DA_Akali_TrueDamage19_UniqueTrait",
+      "name": "Freestyle",
+      "breakpoints": [
+        1
+      ]
+    },
+    {
+      "id": "DA_Alistar19_UniqueTrait",
+      "name": "Đồng Quê",
+      "breakpoints": [
+        1
+      ]
+    },
+    {
+      "id": "DA_Amumu19_UniqueTrait",
+      "name": "Emo",
+      "breakpoints": [
+        1
+      ]
+    },
+    {
+      "id": "DA_Arcanist19",
+      "name": "Pháp Sư",
+      "breakpoints": [
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "id": "DA_BaronNashor19_UniqueTrait",
+      "name": "Quái Vật Solo",
+      "breakpoints": [
+        1
+      ]
+    },
+    {
+      "id": "DA_Bodyguard19",
+      "name": "Vệ Sĩ",
+      "breakpoints": [
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "id": "DA_Choreographer19",
+      "name": "Biên Đạo",
+      "breakpoints": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "DA_Collab19",
+      "name": "Collab",
+      "breakpoints": [
+        3,
+        5
+      ]
+    },
+    {
+      "id": "DA_DemonVision19",
+      "name": "Rock",
+      "breakpoints": [
+        3,
+        4,
+        5,
+        7
+      ]
+    },
+    {
+      "id": "DA_DrMundo19_UniqueTrait",
+      "name": "Hãng Đĩa",
+      "breakpoints": [
+        1
+      ]
+    },
+    {
+      "id": "DA_EDM19",
+      "name": "EDM",
+      "breakpoints": [
+        2
+      ]
+    },
+    {
+      "id": "DA_Encore19",
+      "name": "Encore",
+      "breakpoints": [
+        2,
+        4
+      ]
+    },
+    {
+      "id": "DA_Frontman19",
+      "name": "Hát Chính",
+      "breakpoints": [
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "id": "DA_Garen19_UniqueTrait",
+      "name": "Synthwave",
+      "breakpoints": [
+        1
+      ]
+    },
+    {
+      "id": "DA_GlitterBomb19",
+      "name": "Hyperpop",
+      "breakpoints": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "DA_Gwen19_UniqueTrait",
+      "name": "Du Dương",
+      "breakpoints": [
+        1
+      ]
+    },
+    {
+      "id": "DA_Heartsteel19",
+      "name": "Heartsteel",
+      "breakpoints": [
+        1,
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "id": "DA_Heavenscale19",
+      "name": "Cổ Phong",
+      "breakpoints": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "DA_Hitmaker19",
+      "name": "Hitmaker",
+      "breakpoints": [
+        2,
+        4
+      ]
+    },
+    {
+      "id": "DA_Illbeats19",
+      "name": "Illbeats",
+      "breakpoints": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "DA_IonicSpark19",
+      "name": "Ionic Spark",
+      "breakpoints": [
+        3,
+        5,
+        7,
+        10
+      ]
+    },
+    {
+      "id": "DA_Janna19_UniqueTrait",
+      "name": "Ân Phong",
+      "breakpoints": [
+        1
+      ]
+    },
+    {
+      "id": "DA_Jazz19",
+      "name": "Jazz",
+      "breakpoints": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "DA_Juggernaut19",
+      "name": "Dũng Sĩ",
+      "breakpoints": [
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "id": "DA_KDA19",
+      "name": "K/DA",
+      "breakpoints": [
+        3,
+        5,
+        7,
+        10,
+        13,
+        15,
+        21
+      ]
+    },
+    {
+      "id": "DA_Malzahar19_UniqueTrait",
+      "name": "Nhà Soạn Nhạc",
+      "breakpoints": [
+        1
+      ]
+    },
+    {
+      "id": "DA_Manager19",
+      "name": "Quản Lý",
+      "breakpoints": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "DA_MissFortune19_UniqueTrait",
+      "name": "8-Bit",
+      "breakpoints": [
+        1
+      ]
+    },
+    {
+      "id": "DA_Mosher19",
+      "name": "Đồ Tể",
+      "breakpoints": [
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "id": "DA_Nidalee19_UniqueTrait",
+      "name": "Mariachi",
+      "breakpoints": [
+        1
+      ]
+    },
+    {
+      "id": "DA_Nunu19_UniqueTrait",
+      "name": "Disco",
+      "breakpoints": [
+        1
+      ]
+    },
+    {
+      "id": "DA_OceanSong19",
+      "name": "Beach Pop",
+      "breakpoints": [
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "id": "DA_Pentakill19",
+      "name": "Pentakill",
+      "breakpoints": [
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "id": "DA_Prodigy19",
+      "name": "Phi Thường",
+      "breakpoints": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "DA_Rakan19_UniqueTrait",
+      "name": "Boy Band",
+      "breakpoints": [
+        1
+      ]
+    },
+    {
+      "id": "DA_Rell19_UniqueTrait",
+      "name": "Bậc Thầy Nhịp Điệu",
+      "breakpoints": [
+        1
+      ]
+    },
+    {
+      "id": "DA_Renegade19",
+      "name": "Ngoại Đạo",
+      "breakpoints": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "DA_RnB19",
+      "name": "R&B",
+      "breakpoints": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "DA_Seraphine19_IndieTrait",
+      "name": "Indie",
+      "breakpoints": [
+        1
+      ]
+    },
+    {
+      "id": "DA_Sona19_UniqueTrait",
+      "name": "Nhà Sản Xuất",
+      "breakpoints": [
+        1
+      ]
+    },
+    {
+      "id": "DA_Swiftstriker19",
+      "name": "Tốc Kích",
+      "breakpoints": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "DA_Teemo19_UniqueTrait",
+      "name": "Khuấy Động",
+      "breakpoints": [
+        1
+      ]
+    },
+    {
+      "id": "DA_Trickshot19",
+      "name": "Xạ Thuật Sư",
+      "breakpoints": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "DA_TrueDamage19",
+      "name": "True Damage",
+      "breakpoints": [
+        3,
+        5
+      ]
+    },
+    {
+      "id": "DA_TwistedFate19_UniqueTrait",
+      "name": "Tango",
+      "breakpoints": [
+        1
+      ]
+    },
+    {
+      "id": "DA_Virtuosos19",
+      "name": "Cổ Điển",
+      "breakpoints": [
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "id": "DA_Zeri19_UniqueTrait",
+      "name": "Goth",
+      "breakpoints": [
+        1
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "DA_AdaptiveHelm",
+      "name": "Mũ Thích Nghi",
+      "components": [
+        "tear",
+        "cloak"
+      ]
+    },
+    {
+      "id": "DA_ArchangelsStaff",
+      "name": "Quyền Trượng Thiên Thần",
+      "components": [
+        "rod",
+        "tear"
+      ]
+    },
+    {
+      "id": "DA_Bloodthirster",
+      "name": "Huyết Kiếm",
+      "components": [
+        "sword",
+        "cloak"
+      ]
+    },
+    {
+      "id": "DA_BlueBuff",
+      "name": "Bùa Xanh",
+      "components": [
+        "tear",
+        "tear"
+      ]
+    },
+    {
+      "id": "DA_BrambleVest",
+      "name": "Áo Choàng Gai",
+      "components": [
+        "vest",
+        "vest"
+      ]
+    },
+    {
+      "id": "DA_Crownguard",
+      "name": "Vương Miện Hoàng Gia",
+      "components": [
+        "rod",
+        "vest"
+      ]
+    },
+    {
+      "id": "DA_Deathblade",
+      "name": "Kiếm Tử Thần",
+      "components": [
+        "sword",
+        "sword"
+      ]
+    },
+    {
+      "id": "DA_DragonsClaw",
+      "name": "Vuốt Rồng",
+      "components": [
+        "cloak",
+        "cloak"
+      ]
+    },
+    {
+      "id": "DA_EdgeOfNight",
+      "name": "Áo Choàng Bóng Tối",
+      "components": [
+        "sword",
+        "vest"
+      ]
+    },
+    {
+      "id": "DA_Evenshroud",
+      "name": "Giáp Vai Nguyệt Thần",
+      "components": [
+        "cloak",
+        "belt"
+      ]
+    },
+    {
+      "id": "DA_GargoyleStoneplate",
+      "name": "Thú Tượng Thạch Giáp",
+      "components": [
+        "vest",
+        "cloak"
+      ]
+    },
+    {
+      "id": "DA_GiantSlayer",
+      "name": "Diệt Khổng Lồ",
+      "components": [
+        "bow",
+        "sword"
+      ]
+    },
+    {
+      "id": "DA_GuinsoosRageblade",
+      "name": "Cuồng Đao Guinsoo",
+      "components": [
+        "bow",
+        "rod"
+      ]
+    },
+    {
+      "id": "DA_HandOfJustice",
+      "name": "Bàn Tay Công Lý",
+      "components": [
+        "tear",
+        "glove"
+      ]
+    },
+    {
+      "id": "DA_HextechGunblade",
+      "name": "Kiếm Súng Hextech",
+      "components": [
+        "sword",
+        "rod"
+      ]
+    },
+    {
+      "id": "DA_InfinityEdge",
+      "name": "Vô Cực Kiếm",
+      "components": [
+        "sword",
+        "glove"
+      ]
+    },
+    {
+      "id": "DA_IonicSpark",
+      "name": "Nỏ Sét",
+      "components": [
+        "rod",
+        "cloak"
+      ]
+    },
+    {
+      "id": "DA_JeweledGauntlet",
+      "name": "Găng Bảo Thạch",
+      "components": [
+        "glove",
+        "rod"
+      ]
+    },
+    {
+      "id": "DA_KrakensFury",
+      "name": "Thịnh Nộ Thủy Quái",
+      "components": [
+        "bow",
+        "cloak"
+      ]
+    },
+    {
+      "id": "DA_LastWhisper",
+      "name": "Cung Xanh",
+      "components": [
+        "bow",
+        "glove"
+      ]
+    },
+    {
+      "id": "DA_Morellonomicon",
+      "name": "Quỷ Thư Morello",
+      "components": [
+        "belt",
+        "rod"
+      ]
+    },
+    {
+      "id": "DA_NashorsTooth",
+      "name": "Nanh Nashor",
+      "components": [
+        "bow",
+        "belt"
+      ]
+    },
+    {
+      "id": "DA_ProtectorsVow",
+      "name": "Lời Thề Hộ Vệ",
+      "components": [
+        "vest",
+        "tear"
+      ]
+    },
+    {
+      "id": "DA_Quicksilver",
+      "name": "Áo Choàng Thủy Ngân",
+      "components": [
+        "cloak",
+        "glove"
+      ]
+    },
+    {
+      "id": "DA_RabadonsDeathcap",
+      "name": "Mũ Phù Thủy Rabadon",
+      "components": [
+        "rod",
+        "rod"
+      ]
+    },
+    {
+      "id": "DA_RedBuff",
+      "name": "Bùa Đỏ",
+      "components": [
+        "bow",
+        "bow"
+      ]
+    },
+    {
+      "id": "DA_SpearOfShojin",
+      "name": "Ngọn Giáo Shojin",
+      "components": [
+        "tear",
+        "sword"
+      ]
+    },
+    {
+      "id": "DA_SpiritVisage",
+      "name": "Giáp Tâm Linh",
+      "components": [
+        "belt",
+        "tear"
+      ]
+    },
+    {
+      "id": "DA_SteadfastHeart",
+      "name": "Trái Tim Kiên Định",
+      "components": [
+        "vest",
+        "glove"
+      ]
+    },
+    {
+      "id": "DA_SteraksGage",
+      "name": "Móng Vuốt Sterak",
+      "components": [
+        "sword",
+        "belt"
+      ]
+    },
+    {
+      "id": "DA_StrikersFlail",
+      "name": "Chùy Đoản Côn",
+      "components": [
+        "belt",
+        "glove"
+      ]
+    },
+    {
+      "id": "DA_SunfireCape",
+      "name": "Áo Choàng Lửa",
+      "components": [
+        "vest",
+        "belt"
+      ]
+    },
+    {
+      "id": "DA_ThiefsGloves",
+      "name": "Găng Đạo Tặc",
+      "components": [
+        "glove",
+        "glove"
+      ]
+    },
+    {
+      "id": "DA_TitansResolve",
+      "name": "Quyền Năng Khổng Lồ",
+      "components": [
+        "bow",
+        "vest"
+      ]
+    },
+    {
+      "id": "DA_VoidStaff",
+      "name": "Trượng Hư Vô",
+      "components": [
+        "bow",
+        "tear"
+      ]
+    },
+    {
+      "id": "DA_WarmogsArmor",
+      "name": "Giáp Máu Warmog",
+      "components": [
+        "belt",
+        "belt"
+      ]
+    }
+  ],
+  "augments": [
+    {
+      "id": "DA_18_BranchingOut",
+      "name": "Phân Nhánh",
+      "tier": "B+",
+      "description": "Nhận 1 Ấn ngẫu nhiên.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_18_BranchingOutPlus",
+      "name": "Phân Nhánh+",
+      "tier": "B+",
+      "description": "Nhận 1 Ấn ngẫu nhiên và 1 Búa Rèn.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_18_CaretakersAlly",
+      "name": "Đồng Minh Của Bụt",
+      "tier": "A",
+      "description": "Nhận ngay 1 tướng 2 vàng ngẫu nhiên. Mỗi lần thăng cấp, nhận được tướng này một lần nữa.",
+      "tags": [
+        "fast_level"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_18_DuoQueue",
+      "name": "Hàng Chờ Đấu Đôi",
+      "tier": "A+",
+      "description": "Nhận 2 tướng 5 vàng ngẫu nhiên và 2 bản sao của một trang bị thành phần ngẫu nhiên.",
+      "tags": [
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_18_FOURcing",
+      "name": "Ép Bốn",
+      "tier": "B",
+      "description": "Nhận 1 tướng 4 vàng ngẫu nhiên. Với mỗi trang bị được gắn trên tướng đó, đội của bạn nhận 100 máu.",
+      "tags": [
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_18_OneTwoFive",
+      "name": "Một, Hai, Năm!",
+      "tier": "C",
+      "description": "Nhận 1 trang bị thành phần ngẫu nhiên, 2 vàng và 1 tướng 5 vàng ngẫu nhiên",
+      "tags": [
+        "economy",
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_18_WeightTheWorth",
+      "name": "Xứng Đáng Chờ Đợi",
+      "tier": "B",
+      "description": "Lần đầu tiên bạn nâng một tướng lên 3 sao, nhận 1 bản sao của tướng đó mỗi vòng đấu cho đến hết trận. Nâng tướng đó lên 3 sao lần nữa sẽ nhận thêm bản sao. Nhận 1 Máy Sao Chép Tướng Cỡ Nhỏ.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_19_ArcanistCirclet",
+      "name": "Vòng Tròn Pháp Sư",
+      "tier": "B",
+      "description": "Nhận 1 Ấn Pháp Sư, 1 Nước Mắt Nữ Thần và 1 Swain.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_19_ArcanistCrown",
+      "name": "Vương Miện Pháp Sư",
+      "tier": "B",
+      "description": "Nhận 1 Ấn Pháp Sư, 1 Găng Bảo Thạch và 1 Swain.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_19_ChoreographerCirclet",
+      "name": "Vòng Tròn Biên Đạo",
+      "tier": "B",
+      "description": "Nhận 1 Ấn Biên Đạo, 1 Đai Khổng Lồ và 1 Garen",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_19_ChoreographerCrown",
+      "name": "Vương Miện Biên Đạo",
+      "tier": "B",
+      "description": "Nhận 1 Ấn Biên Đạo, 1 Mũ Thích Nghi và 1 Syndra.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_19_DemonVisionCirclet",
+      "name": "Vòng Tròn Rock",
+      "tier": "A",
+      "description": "Nhận 1 Ấn Rock, 1 Gậy Quá Khổ và 1 Swain.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_19_DemonVisionCrown",
+      "name": "Vương Miện Rock",
+      "tier": "A",
+      "description": "Nhận 1 Ấn Rock, 1 Bàn Tay Công Lý và 1 Camille.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_19_HeartsteelCirclet",
+      "name": "Vòng Tròn Heartsteel",
+      "tier": "C",
+      "description": "Nhận 1 Ấn Heartsteel, 1 Găng Đấu Tập và 1 K'Sante.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_19_HeartsteelCrown",
+      "name": "Vương Miện Heartsteel",
+      "tier": "B",
+      "description": "Nhận 1 Ấn Heartsteel, 1 Trái Tim Kiên Định và 1 K'Sante.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_19_HitmakerCirclet",
+      "name": "Vòng Tròn Hitmaker",
+      "tier": "C",
+      "description": "Nhận 1 Ấn Hitmaker, 1 Kiếm B.F. và 1 Senna.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_19_HitmakerCrown",
+      "name": "Vương Miện Hitmaker",
+      "tier": "C",
+      "description": "Nhận 1 Ấn Hitmaker, 1 Vô Cực Kiếm và 1 Senna.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_19_IllBeatsCirclet",
+      "name": "Vòng Tròn Illbeats",
+      "tier": "C",
+      "description": "Nhận 1 Ấn Illbeats, 1 Nước Mắt Nữ Thần và 1 Draven.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_19_IllBeatsCrown",
+      "name": "Vương Miện Illbeats",
+      "tier": "C",
+      "description": "Nhận 1 Ấn Illbeats, 1 Ngọn Giáo Shojin và 1 Draven.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_19_IonicSparkCirclet",
+      "name": "Vòng Tròn Ionic Spark",
+      "tier": "B+",
+      "description": "Nhận 1 Ấn Ionic Spark, 1 Gậy Quá Khổ và 1 Briar.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_19_IonicSparkCrown",
+      "name": "Vương Miện Ionic Spark",
+      "tier": "B+",
+      "description": "Nhận 1 Ấn Ionic Spark, 1 Áo Choàng Bạc và 1 Elise.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_19_JazzCirclet",
+      "name": "Vòng Tròn Jazz",
+      "tier": "A",
+      "description": "Nhận 1 Ấn Jazz, 1 Cung Gỗ và 1 Bard.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_19_JazzCrown",
+      "name": "Vương Miện Jazz",
+      "tier": "A+",
+      "description": "Nhận 1 Ấn Jazz, 1 Giáp Tâm Linh và 1 Galio.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_19_KDACirclet",
+      "name": "Vòng Tròn K/DA",
+      "tier": "A+",
+      "description": "Nhận 1 Ấn K/DA, 1 Gậy Quá Khổ và 1 Kai'Sa.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_19_KDACrown",
+      "name": "Vương Miện K/DA",
+      "tier": "A+",
+      "description": "Nhận 1 Ấn K/DA, 1 Gậy Quá Khổ và 1 Neeko.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_19_MosherCirclet",
+      "name": "Vòng Tròn Đồ Tể",
+      "tier": "C",
+      "description": "Nhận 1 Ấn Đồ Tể, 1 Giáp Lưới và 1 Briar.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_19_MosherCrown",
+      "name": "Vương Miện Đồ Tể",
+      "tier": "C",
+      "description": "Nhận 1 Ấn Đồ Tể, 1 Quyền Năng Khổng Lồ và 1 Camille.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_19_OceanSongCirclet",
+      "name": "Vòng Tròn Beach Pop",
+      "tier": "B",
+      "description": "Nhận 1 Ấn Beach Pop, 1 Găng Đấu Tập và 1 Syndra.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_19_OceanSongCrown",
+      "name": "Vương Miện Beach Pop",
+      "tier": "A+",
+      "description": "Nhận 1 Ấn Beach Pop, 1 Bùa Xanh và 1 Syndra.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_19_PentakillCirclet",
+      "name": "Vòng Tròn Pentakill",
+      "tier": "A",
+      "description": "Nhận 1 Ấn Pentakill, 1 Áo Choàng Bạc và 1 Viego.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_19_PentakillCrown",
+      "name": "Vương Miện Pentakill",
+      "tier": "A",
+      "description": "Nhận 1 Ấn Pentakill, 1 Cung Gỗ và 1 Gnar.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_19_RenegadeCirclet",
+      "name": "Vòng Tròn Ngoại Đạo",
+      "tier": "C",
+      "description": "Nhận 1 Ấn Ngoại Đạo, 1 Găng Đấu Tập và 1 Qiyana 2 sao.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_19_RenegadeCrown",
+      "name": "Vương Miện Ngoại Đạo",
+      "tier": "C",
+      "description": "Nhận 1 Ấn Ngoại Đạo, 1 Bàn Tay Công Lý và 1 Qiyana.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_19_SwiftstrikerCirclet",
+      "name": "Vòng Tròn Tốc Kích",
+      "tier": "A",
+      "description": "Nhận 1 Ấn Tốc Kích, 1 Cung Gỗ và 1 Bard.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_19_SwiftstrikerCrown",
+      "name": "Vương Miện Tốc Kích",
+      "tier": "A",
+      "description": "Nhận 1 Ấn Tốc Kích, 1 Mũ Phù Thủy Rabadon và 1 Bard.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_19_TrueDamageCirclet",
+      "name": "Vòng Tròn True Damage",
+      "tier": "B+",
+      "description": "Nhận 1 Ấn True Damage, 1 Đai Khổng Lồ và 1 Ekko.",
+      "tags": [
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_19_TrueDamageCrown",
+      "name": "Vương Miện True Damage",
+      "tier": "B+",
+      "description": "Nhận 1 Ấn True Damage, 1 Vô Cực Kiếm và 1 Senna.",
+      "tags": [
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_19_VirtuososCirclet",
+      "name": "Vòng Tròn Cổ Điển",
+      "tier": "B",
+      "description": "Nhận 1 Ấn Cổ Điển, 1 Nước Mắt Nữ Thần và 1 Renata 2 sao.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_19_VirtuososCrown",
+      "name": "Vương Miện Cổ Điển",
+      "tier": "B",
+      "description": "Nhận 1 Ấn Cổ Điển, 1 Thú Tượng Thạch Giáp và 1 Nasus.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_AdvancedLoan",
+      "name": "Vay Tạm Ứng",
+      "tier": "A+",
+      "description": "Nhận 24 Vàng. Nâng cấp tiếp theo của bạn bị giảm 1 bậc.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_AdvancedLoanPlus",
+      "name": "Vay Tạm Ứng+",
+      "tier": "A+",
+      "description": "Nhận 33 Vàng. Nâng cấp tiếp theo của bạn bị giảm 1 bậc.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_AimHigh",
+      "name": "Hướng Tới Đỉnh Cao",
+      "tier": "B+",
+      "description": "2 lần đầu tiên bạn mua 1 tướng 5 vàng có thể mở khóa riêng biệt, nhận 1 trang bị khuyên dùng cho tướng đó.",
+      "tags": [
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_AllThatShimmers",
+      "name": "Kim Long Lấp Lánh",
+      "tier": "A+",
+      "description": "Chọn 1 Tạo Tác sinh vàng. Nhận 1 Nam Châm Ma Thuật.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_ArcaneViktory",
+      "name": "Arcane Viktor-y",
+      "tier": "B+",
+      "description": "Sau 8 giây giao tranh, làm choáng đội địch trong 1.5 giây. Lặp lại hiệu ứng này sau 18 giây giao tranh. ĐTCL Macao Open, 2024",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_ArmedandGenerous",
+      "name": "Vũ Trang Và Hào Phóng",
+      "tier": "B",
+      "description": "Nhận 1 Kiếm Súng Hextech. Hiệu ứng hồi máu cho đồng minh của các Kiếm Súng giờ cũng áp dụng lên mục tiêu thứ hai với 75% hiệu quả.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_ArmorStand",
+      "name": "Giá Treo Giáp",
+      "tier": "B+",
+      "description": "Nhận 1 Hình Nhân mang Găng Đạo Tặc. Nó luôn xuất hiện trang bị Đỡ Đòn.",
+      "tags": [
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_Ascension",
+      "name": "Thăng Hoa",
+      "tier": "A",
+      "description": "Sau 12 giây giao tranh, các tướng của bạn nhận thêm 35% Khuếch Đại Sát Thương.",
+      "tags": [
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_Augment19_Heartsteel_SmallSquad",
+      "name": "Biệt Đội Nhỏ",
+      "tier": "B",
+      "description": "Khi triển khai ít hơn 3 tướng Heartsteel, tăng các chỉ số cộng thêm của họ thêm 125%. Nhận 1 Sett và 1 Ezreal.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_Augment19_Manager_ManagementTrack",
+      "name": "Tiến Trình Quản Lý",
+      "tier": "C",
+      "description": "Nhận 1 Ấn Quản Lý và 1 Leona. Khi tướng nhận hiệu ứng thưởng từ Quản Lý, có 40% tỉ lệ nhận 1 vàng. Sau khi thu được 35 vàng từ tộc/hệ Quản Lý, nhận 1 Dr. Mundo và 1 Giáp Máu Warmog.",
+      "tags": [
+        "economy",
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_Augment19_Manager_ManagementTrackPlus",
+      "name": "Tiến Trình Quản Lý+",
+      "tier": "C",
+      "description": "Nhận 1 Ấn Quản Lý và 1 Leona. Khi tướng nhận hiệu ứng thưởng từ Quản Lý, có 40% tỉ lệ nhận 1 vàng. Sau khi thu được 20 vàng từ tộc/hệ Quản Lý, nhận 1 Dr. Mundo và 1 Giáp Máu Warmog.",
+      "tags": [
+        "economy",
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_Augment19_Manager_StakeholderMeeting",
+      "name": "Quản Lý Cổ Đông",
+      "tier": "B+",
+      "description": "Nhận thêm 2 ô Quản Lý. Tướng Quản Lý đặt ở ô Quản Lý nhận thêm 10% Máu tối đa và thêm 50% hiệu ứng thưởng từ ô. Sau 4 vòng đấu, nhận 1 Leona và 2 tướng Phi Thường.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_Augment19_Manager_StakeholderMeetingLate",
+      "name": "Quản Lý Cổ Đông",
+      "tier": "?",
+      "description": "Nhận thêm 2 ô Quản Lý. Tướng Quản Lý đặt ở ô Quản Lý nhận thêm 10% Máu tối đa và thêm 50% hiệu ứng thưởng từ ô. Nhận 1 Leona và 2 tướng Phi Thường.",
+      "tags": [],
+      "source": "TFT Flex · metadata 19.1; chưa có tier"
+    },
+    {
+      "id": "DA_AugmentedPower",
+      "name": "Nâng Tầm Uy Lực",
+      "tier": "B+",
+      "description": "Nâng Cấp tiếp theo của bạn được tăng một bậc.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_AxeCrescendo",
+      "name": "Rìu Khúc Tột Đỉnh",
+      "tier": "B",
+      "description": "Nhận 1 Olaf. Olaf mạnh nhất của bạn trở thành Xạ Thủ Vật Lý đánh xa với Kỹ Năng đơn mục tiêu và mạnh dần lên sau mỗi lần tung chiêu.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_BacklineBlueprint",
+      "name": "Sơ Đồ Tuyến Sau",
+      "tier": "B",
+      "description": "Nhận 1 tướng 3 vàng không phải Đỡ Đòn và 1 Ấn phù hợp với hệ của tướng đó.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_BackupBows",
+      "name": "Cung Dự Phòng",
+      "tier": "B",
+      "description": "Nhận 1 Cung Gỗ. Sau khi các tướng của bạn tấn công 1000 lần, nhận thêm 2 Cung Gỗ.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_BandOfThieves",
+      "name": "Băng Trộm",
+      "tier": "B+",
+      "description": "Nhận 1 Găng Đạo Tặc.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_BandOfThievesII",
+      "name": "Băng Trộm II",
+      "tier": "A",
+      "description": "Nhận 2 Găng Đạo Tặc. Sau 5 giao tranh người chơi, nhận thêm 1 Găng Đạo Tặc.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_BandOfThievesIIPlus",
+      "name": "Băng Trộm II+",
+      "tier": "A",
+      "description": "Nhận 2 Găng Đạo Tặc. Sau 5 giao tranh người chơi, nhận thêm 1 Găng Đạo Tặc.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_BandOfThievesIIPlusPlus",
+      "name": "Băng Trộm II++",
+      "tier": "A",
+      "description": "Nhận 2 Găng Đạo Tặc. Sau 3 giao tranh người chơi, nhận thêm 1 Găng Đạo Tặc.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_BaronsLair",
+      "name": "Hang Ổ Baron",
+      "tier": "A+",
+      "description": "Nhận 1 trang bị Đỡ Đòn ngẫu nhiên. Sau 8 giây giao tranh, đội của bạn nhận thêm 4% Sức Mạnh Công Kích và Sức Mạnh Phép Thuật mỗi giây cho đến hết giao tranh. TFT Paris Open, 2025",
+      "tags": [
+        "ad",
+        "ap",
+        "combat",
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_BattleoftheBands",
+      "name": "Ban Nhạc Đại Chiến",
+      "tier": "B",
+      "description": "Nếu bạn có 2 Ban Nhạc đang kích hoạt trở lên, đội của bạn nhận 18% Sức Mạnh Công Kích và Sức Mạnh Phép Thuật.",
+      "tags": [
+        "ad",
+        "ap",
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_BeltOverflow",
+      "name": "Đam Mê Đai Lưng",
+      "tier": "A",
+      "description": "Nhận 4 Đai Khổng Lồ. Đai Khổng Lồ của bạn cho thêm +85 Máu.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_Beltsmith",
+      "name": "Thợ Rèn Đai",
+      "tier": "B",
+      "description": "Nhận 1 trang bị hoàn chỉnh ngẫu nhiên được ghép từ Đai Khổng Lồ.",
+      "tags": [
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_BeltsmithII",
+      "name": "Thợ Rèn Đai II",
+      "tier": "A",
+      "description": "Nhận 1 trang bị hoàn chỉnh ngẫu nhiên ghép từ Đai Khổng Lồ ngay lập tức và 1 trang bị nữa sau 1 vòng đấu.",
+      "tags": [
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_BigGrabBag",
+      "name": "Túi Đồ Cỡ Đại",
+      "tier": "A+",
+      "description": "Nhận 3 trang bị thành phần ngẫu nhiên, 2 vàng và 1 Búa Rèn.",
+      "tags": [
+        "economy",
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_BigSolo",
+      "name": "Màn Solo Đỉnh Cao",
+      "tier": "C",
+      "description": "Các Bias Heartsteel của bạn nhận thêm 150% mọi hiệu ứng thưởng Heartsteel đang kích hoạt. Nhận 1 Sett, 1 Kayn và 1 Ezreal.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_BirthdayPresent",
+      "name": "Quà Sinh Nhật",
+      "tier": "A",
+      "description": "Nhận một tướng 2 sao và 1 vàng mỗi lần bạn lên cấp. Bậc của tướng sẽ là cấp của bạn trừ 4 (tối đa: 5 vàng).",
+      "tags": [
+        "economy",
+        "fast_level"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_BirthdayReunion",
+      "name": "Sinh Nhật Đoàn Tụ",
+      "tier": "A+",
+      "description": "Nhận 1 tướng 2 vàng 2 sao ngẫu nhiên. Ở Cấp 6, nhận 1 trang bị thành phần ngẫu nhiên. Ở Cấp 9, nhận 1 tướng 5 vàng 2 sao ngẫu nhiên. Tactician's Crown Họa Thế Chi Linh, 2024",
+      "tags": [
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_BiteMarks",
+      "name": "Vết Cắn",
+      "tier": "B",
+      "description": "Nhận 1 Elise. Elise mạnh nhất của bạn trở thành một Sát Thủ Phép với cú cắn có thể tái thi triển lên kẻ địch thấp Máu mỗi khi hạ gục mục tiêu.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_BlindBox",
+      "name": "Hộp Mù",
+      "tier": "A",
+      "description": "Nhận 1 Nâng Cấp Vàng ngẫu nhiên, nhưng mất 5 vàng.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_BlindBoxII",
+      "name": "Túi Mù II",
+      "tier": "A",
+      "description": "Nhận 1 Nâng Cấp Kim Cương ngẫu nhiên, nhưng mất 8 vàng.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_BlindBoxIIPlus",
+      "name": "Hộp Mù II+",
+      "tier": "C",
+      "description": "Nhận 1 Nâng Cấp Kim Cương ngẫu nhiên, nhưng mất 12 vàng.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_BlindBoxPlus",
+      "name": "Hộp Mù+",
+      "tier": "C",
+      "description": "Nhận 1 Nâng Cấp Vàng ngẫu nhiên, nhưng mất 8 vàng.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_BlindBoxPlusPlus",
+      "name": "Hộp Mù++",
+      "tier": "C",
+      "description": "Nhận 1 Nâng Cấp Vàng ngẫu nhiên, nhưng mất 14 vàng.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_BodyguardTraining",
+      "name": "Huấn Luyện Cận Vệ",
+      "tier": "A+",
+      "description": "Các đồng minh nhận 15 Giáp và Kháng Phép, tăng thêm 2 với mỗi cấp người chơi. Chung Kết Thế Giới Thời Đại Công Nghệ, 2022",
+      "tags": [
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_BonusGift",
+      "name": "Quà Tặng Thêm",
+      "tier": "A",
+      "description": "Bất cứ khi nào bạn mở hộp vật phẩm, bạn có 35% cơ hội nhận được 1 hộp vật phẩm xám. Nhận 1 hộp vật phẩm xám.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_BonusGiftPlus",
+      "name": "Quà Tặng Thêm+",
+      "tier": "A",
+      "description": "Bất cứ khi nào bạn mở hộp vật phẩm, bạn có 35% cơ hội nhận được 1 hộp vật phẩm xám. Nhận 2 hộp vật phẩm xám.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_BoosterBox",
+      "name": "Hộp Tăng Cường",
+      "tier": "B",
+      "description": "Ngay bây giờ và vào thời điểm bắt đầu của 2 vòng tiếp theo, nhận 1 gói tướng. (Đảm bảo có ít nhất một tướng dạng ba chiều!)",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_BoosterPack",
+      "name": "Gói Tăng Cường",
+      "tier": "B",
+      "description": "Nhận các tướng ngẫu nhiên có tổng giá là 12 vàng. (Đảm bảo có ít nhất một tướng 3 vàng!)",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_BoosterPackPlus",
+      "name": "Gói Tăng Cường+",
+      "tier": "B",
+      "description": "Nhận các tướng ngẫu nhiên có tổng giá là 18 vàng. (Đảm bảo có ít nhất một tướng 4 vàng!)",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_BoosterPackPlusPlus",
+      "name": "Gói Tăng Cường++",
+      "tier": "A+",
+      "description": "Nhận các tướng ngẫu nhiên có tổng giá là 26 vàng. (Đảm bảo có ít nhất một tướng 5 vàng!)",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_BoxingLessons",
+      "name": "Tập Chịu Đòn",
+      "tier": "A",
+      "description": "Đội của bạn nhận 30 Máu với mỗi đồng minh bắt đầu giao tranh ở 2 hàng đầu.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_BuildABud",
+      "name": "Tự Lập Đội",
+      "tier": "B",
+      "description": "Nhận 1 tướng 1 vàng 3 sao ngẫu nhiên. Nhận 9 vàng.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_BundleoShrooms1",
+      "name": "Bó Nấm",
+      "tier": "B+",
+      "description": "Nhận 6 nấm, mỗi cây cho 1 lượt đổi, 2 XP hoặc 3 Máu Linh Thú. Nấm có một tỉ lệ nhỏ trở nên KHỔNG LỒ và cho gấp đôi chiến lợi phẩm.",
+      "tags": [
+        "fast_level",
+        "health"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_BundleoShrooms2",
+      "name": "Bó Nấm II",
+      "tier": "B+",
+      "description": "Nhận 11 nấm, mỗi cây cho 1 lượt đổi, 2 XP hoặc 3 Máu Linh Thú. Nấm có một tỉ lệ nhỏ trở nên KHỔNG LỒ và cho gấp đôi chiến lợi phẩm.",
+      "tags": [
+        "fast_level",
+        "health"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_BuriedTreasuresIII",
+      "name": "Kho Báu Chôn Giấu III",
+      "tier": "A",
+      "description": "Nhận 1 trang bị thành phần ngẫu nhiên ngay bây giờ và khi bắt đầu 6 vòng tiếp theo.",
+      "tags": [
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_CalculatedLoss",
+      "name": "Thua Có Tính Toán",
+      "tier": "A+",
+      "description": "Sau khi thua giao tranh, nhận 2 vàng và 1 lượt đổi Cửa Hàng miễn phí.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_CallToChaos",
+      "name": "Triệu Gọi Hỗn Mang",
+      "tier": "A",
+      "description": "Nhận 1 phần thưởng mạnh mẽ và ngẫu nhiên.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_CalledShot",
+      "name": "Đòn Quyết Định",
+      "tier": "C",
+      "description": "Đặt chuỗi thắng của bạn thành +4. Nhận 4 vàng.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_CapitalGains1",
+      "name": "Tăng Vốn",
+      "tier": "B+",
+      "description": "Tích trữ vàng bằng với lượng lợi tức bạn kiếm được. Ở vòng 3-3, nhận lượng vàng bằng 100% số vàng đã tích trữ. Nhận ngay 1 vàng.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_CapitalGainsII",
+      "name": "Tăng Vốn II",
+      "tier": "B+",
+      "description": "Tích trữ vàng bằng với lượng lợi tức bạn kiếm được. Ở vòng 3-3, nhận lượng vàng bằng 125% số vàng đã tích trữ. Nhận ngay 3 vàng.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_CaretakersFavor",
+      "name": "Chúc Phúc Của Bụt",
+      "tier": "B+",
+      "description": "Nhận 1 gói trang bị thành phần khi bạn đạt cấp 5, 6, 7 và 8. Gói trang bị thành phần cho 4 lựa chọn.",
+      "tags": [
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_CarveAPath",
+      "name": "Mở Lối",
+      "tier": "B+",
+      "description": "Nhận 1 Kiếm B.F. Sau khi các tướng của bạn gây 65000 sát thương vật lý, nhận thêm 2 Kiếm B.F.",
+      "tags": [
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_CasterApprentice",
+      "name": "Thuật Sư Tập Sự",
+      "tier": "B+",
+      "description": "Nhận 1 Nước Mắt Nữ Thần. Sau 3 giao tranh người chơi, nhận 1 Gậy Quá Khổ.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_CelestialBlessing1",
+      "name": "Thiên Giới Ban Phước",
+      "tier": "C",
+      "description": "Đội của bạn nhận 12% Hút Máu Toàn Phần. Lượng hồi máu phụ trội sẽ được chuyển thành lá chắn, tối đa 200 Máu.",
+      "tags": [
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_CelestialBlessingII",
+      "name": "Phước Lành Vũ Trụ II",
+      "tier": "B",
+      "description": "Đội của bạn nhận 18% Hút Máu Toàn Phần. Lượng hồi máu phụ trội sẽ được chuyển thành lá chắn, tối đa 400 Máu.",
+      "tags": [
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_CelestialBlessingIII",
+      "name": "Phước Lành Vũ Trụ III",
+      "tier": "B+",
+      "description": "Đội của bạn nhận 25% Hút Máu Toàn Phần. Lượng hồi máu phụ trội sẽ được chuyển thành lá chắn, tối đa 1000 Máu.",
+      "tags": [
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_ChaliceOfPowerAugment",
+      "name": "Cốc Sức Mạnh",
+      "tier": "B",
+      "description": "Nhận 1 Cốc Sức Mạnh, trang bị này cho chủ sở hữu và đồng minh trong phạm vi 2 ô cùng hàng 25% Sức Mạnh Phép Thuật và 1 Hồi Năng Lượng.",
+      "tags": [
+        "ap",
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_ChampDelivery",
+      "name": "Phân Phối Tướng",
+      "tier": "B",
+      "description": "Nhận 3 tướng 2 vàng. Sau 6 vòng, nhận thêm 3 tướng cùng bậc.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_ChampDeliveryPlus",
+      "name": "Phân Phối Tướng+",
+      "tier": "B+",
+      "description": "Nhận 3 tướng 3 vàng. Sau 6 vòng, nhận thêm 3 tướng cùng bậc.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_ChampDeliveryPlusPlus",
+      "name": "Phân Phối Tướng++",
+      "tier": "B",
+      "description": "Nhận 3 tướng 4 vàng. Sau 6 vòng, nhận thêm 3 tướng cùng bậc.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_ChampionAirdrop",
+      "name": "Tiếp Tế Tướng",
+      "tier": "B",
+      "description": "Nhận ngay 3 tướng 2 vàng và thêm 3 tướng nữa cùng bậc giá sau 5 vòng. Sau mỗi lần thả vật phẩm, tăng thời gian chờ giữa các vòng và số lượng tướng thêm 1.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_CheatCode",
+      "name": "Mã Gian Lận",
+      "tier": "A+",
+      "description": "Ngay bây giờ và khi bắt đầu mỗi vòng đấu, nhận được một mã gian lận mới. Lần đầu tiên bạn thực hiện chính xác chuỗi hành động đó, nhận một phần thưởng.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_CheatCodeII",
+      "name": "Mã Gian Lận II",
+      "tier": "A+",
+      "description": "Ngay bây giờ và khi bắt đầu mỗi vòng đấu, nhận được một mã gian lận mới. Lần đầu tiên bạn thực hiện chính xác chuỗi hành động đó, nhận một phần thưởng.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_CheatCodeIII",
+      "name": "Mã Gian Lận III",
+      "tier": "S",
+      "description": "Ngay bây giờ và khi bắt đầu mỗi vòng đấu, nhận được một mã gian lận mới. Lần đầu tiên bạn thực hiện chính xác chuỗi hành động đó, nhận một phần thưởng.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_Choreographer19_DanceParty",
+      "name": "Đại Tiệc Khiêu Vũ",
+      "tier": "B",
+      "description": "Khi bạn thắng giao tranh, mỗi tướng sống sót có 5% tỉ lệ rơi ra 1 vàng. Tỉ lệ này tăng thêm 15% với mỗi tướng Biên Đạo bạn đang triển khai. Nhận 2 tướng Biên Đạo.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_Classical19_CombatAugment",
+      "name": "Lưu Danh Nhà Hát",
+      "tier": "C",
+      "description": "3 đồng minh đầu tiên bị hạ gục trong mỗi giao tranh sẽ hóa thành tượng. Khi các bức tượng bị phá hủy, chúng Mê Hoặc kẻ địch liền kề trong 4 giây. Nhận 1 Katarina và 1 Renata Glasc.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_ClearMind",
+      "name": "Thông Thoáng",
+      "tier": "C",
+      "description": "Nếu không có tướng trong hàng chờ khi kết thúc giao tranh người chơi, nhận 3 XP.",
+      "tags": [
+        "fast_level"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_Cloning",
+      "name": "Nhân Bản",
+      "tier": "C",
+      "description": "Sau mỗi giao tranh người chơi, nhận 1 bản sao của một tướng ngẫu nhiên trên bàn đấu của bạn. Nếu bạn có ít hơn 3 tướng khác nhau, bạn có thể nhận vàng thay vì tướng.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_ClutteredMind",
+      "name": "Bừa Bộn",
+      "tier": "B+",
+      "description": "Nhận 4 tướng 1 vàng ngay lập tức. Nếu hàng chờ của bạn đầy khi kết thúc giao tranh người chơi, nhận 3 XP.",
+      "tags": [
+        "fast_level"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_CognitiveOverload",
+      "name": "Quá Tải Tư Duy",
+      "tier": "B",
+      "description": "Nhận 7 vàng, 1 tướng 1 vàng 2 sao, 1 tướng 2 vàng, 2 tướng 3 vàng, 1 XP và 1 lượt đổi Cửa Hàng.",
+      "tags": [
+        "economy",
+        "fast_level"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_ComebackStory",
+      "name": "Cố Gắng Lật Kèo",
+      "tier": "S",
+      "description": "Đội của bạn nhận 4 Máu và 0.4% Tốc Độ Đánh với mỗi Máu người chơi đã mất.",
+      "tags": [
+        "ad",
+        "combat",
+        "health"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_CommerceCore",
+      "name": "Trung Tâm Thương Mại",
+      "tier": "A+",
+      "description": "Nhận 16 lượt đổi cửa hàng miễn phí ngay lập tức và 3 lượt đổi mỗi vòng đấu cho đến hết trận.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_ComponentQuest",
+      "name": "Nhiệm Vụ Trang Bị",
+      "tier": "B",
+      "description": "Nhận 1 trang bị thành phần ngẫu nhiên và 1 vàng. Trong 7 lần tiếp theo bạn thắng giao tranh người chơi, nhận 1 trang bị thành phần ngẫu nhiên khác nhau. Sau đó, nhận 1 vàng.",
+      "tags": [
+        "economy",
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_ConstructACompanion",
+      "name": "Người Bạn Vàng",
+      "tier": "C",
+      "description": "Tướng 1 vàng tiếp theo bạn mua được nâng lên 3 sao. Nhận 2 vàng.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_CookingPot",
+      "name": "Nồi Nấu Ăn",
+      "tier": "B+",
+      "description": "Khi bắt đầu mỗi vòng đấu, tất cả các đồng minh đang mang trang bị Xẻng Vàng hoặc Chảo Vàng sẽ vĩnh viễn tăng cho tướng gần nhất 70 Máu. Nhận 1 Chảo Vàng.",
+      "tags": [
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_Corrosion",
+      "name": "Ăn Mòn",
+      "tier": "B",
+      "description": "Tướng địch đứng ở 2 hàng trên sẽ bị mất 3 Giáp và Kháng Phép sau mỗi 2 giây.",
+      "tags": [
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_CraftedCrafting",
+      "name": "Khéo Tay Hay Làm",
+      "tier": "B",
+      "description": "Mỗi khi bạn chế tạo 1 trang bị hoàn chỉnh, nhận 2 lượt đổi.",
+      "tags": [
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_CritRune",
+      "name": "Ngọc Chí Mạng",
+      "tier": "C",
+      "description": "Nhận 8 vàng. Đội của bạn nhận 1% Tỉ Lệ Chí Mạng.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_CritRunePlus",
+      "name": "Ngọc Chí Mạng+",
+      "tier": "B+",
+      "description": "Nhận 14 vàng. Đội của bạn nhận 1% Tỉ Lệ Chí Mạng.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_CryMeARiver",
+      "name": "Giọt Lệ Bi Ai",
+      "tier": "B+",
+      "description": "Nhận 1 Nước Mắt Nữ Thần. Đội của bạn nhận 1 Hồi Năng Lượng. Sau 12 giây giao tranh, tăng hiệu ứng này lên thành 3.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_CursedCrown",
+      "name": "Vương Miện Hắc Hóa",
+      "tier": "A",
+      "description": "Tăng +2 số lượng tướng tối đa, nhưng bạn sẽ nhận gấp đôi sát thương lên Linh Thú khi thua giao tranh người chơi.",
+      "tags": [
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_CyberneticImplants_Gold",
+      "name": "Cấy Ghép Siêu Công Nghệ",
+      "tier": "A",
+      "description": "Tướng có sở hữu trang bị nhận 100 Máu và 15% Sức Mạnh Công Kích. Nhận 1 Kiếm B.F.",
+      "tags": [
+        "ad",
+        "combat",
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_CyberneticUplink_Gold",
+      "name": "Trí Tuệ Siêu Công Nghệ",
+      "tier": "A",
+      "description": "Tướng có sở hữu trang bị nhận 100 Máu và 2 Hồi Phục Năng Lượng. Nhận 1 Nước Mắt Nữ Thần.",
+      "tags": [
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_DancinNPrancin",
+      "name": "Nhảy Múa Tung Tăng",
+      "tier": "D",
+      "description": "Nhận 1 Lillia. Lillia mạnh nhất của bạn trở thành Đấu Sĩ Phép, tung tăng khắp bàn đấu và gây sát thương phép cộng dồn theo thời gian.",
+      "tags": [
+        "ap",
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_DeadlierBlades",
+      "name": "Kiếm Tử Thần",
+      "tier": "B+",
+      "description": "Nhận 1 Kiếm Tử Thần. Kiếm Tử Thần vĩnh viễn tăng thêm 1% Sức Mạnh Công Kích mỗi khi chủ sở hữu tham gia hạ gục.",
+      "tags": [
+        "ad",
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_DeadlierCaps",
+      "name": "Mũ Tử Thần",
+      "tier": "B+",
+      "description": "Nhận 1 Mũ Phù Thủy Rabadon. Mũ Phù Thủy Rabadon cho 1 Hồi Năng Lượng và vĩnh viễn tăng thêm 1% Sức Mạnh Phép Thuật mỗi khi chủ sở hữu tham gia hạ gục.",
+      "tags": [
+        "ap"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_DemonVision19_Deathbringer",
+      "name": "Tử Thần",
+      "tier": "A+",
+      "description": "Sau mỗi 2 mạng hạ gục của các tướng Rock hoặc Thần Tượng Hỏa Ngục, hắn nhận vĩnh viễn 15 Máu cùng 2% Sức Mạnh Công Kích và Sức Mạnh Phép Thuật. Nhận 1 Varus, 1 Olaf và 1 Camille.",
+      "tags": [
+        "ad",
+        "ap",
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_DemonVision19_RockAllNite",
+      "name": "Rock Xuyên Màn Đêm",
+      "tier": "C",
+      "description": "Các tướng Rock nhận 10% Sức Mạnh Công Kích và Sức Mạnh Phép Thuật. Mỗi 2 giây Thần Tượng Hỏa Ngục tồn tại, họ nhận thêm 1%. Nhận 1 Varus, 1 Olaf và 1 Camille.",
+      "tags": [
+        "ad",
+        "ap",
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_DoubleTrouble",
+      "name": "Cặp Đôi Hoàn Cảnh",
+      "tier": "A",
+      "description": "Khi triển khai đúng 2 bản sao của một tướng, cả 2 tướng đó được tăng 30% SMCK & SMPT, và 30 Giáp & Kháng Phép. Khi ghép tướng 3 sao, nhận 1 bản sao 2 sao.",
+      "tags": [
+        "ad",
+        "ap",
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_Dummify",
+      "name": "Hình Nhân Hóa",
+      "tier": "C",
+      "description": "Mất đi tất cả tướng trên bàn đấu và hàng chờ của bạn. Nhận 1 Hình Nhân mang 60% tổng máu của tất cả các tướng đó. Hình Nhân nhận thêm 1150 Máu mỗi giai đoạn. Nhận ngẫu nhiên 1 tướng 2 vàng 2 sao không phải đỡ đòn.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_DuplicatorDeal",
+      "name": "Ưu Đãi Nhân Bản",
+      "tier": "?",
+      "description": "Nhận 3 Máy Sao Chép Tướng. Bạn không thể nâng tướng lên 3 sao nữa.",
+      "tags": [],
+      "source": "TFT Flex · metadata 19.1; chưa có tier"
+    },
+    {
+      "id": "DA_EarlyLearnings",
+      "name": "Bài Học Sơ Khai",
+      "tier": "C",
+      "description": "Đội của bạn nhận 3% Sức Mạnh Công Kích & Sức Mạnh Phép Thuật. Lượng này sẽ tăng thêm 1% sau mỗi giao tranh người chơi. Tướng 1 vàng nhận gấp đôi.",
+      "tags": [
+        "ad",
+        "ap",
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_Electrocharge1",
+      "name": "Tụ Điện",
+      "tier": "C",
+      "description": "Mỗi khi đồng minh nhận 4 đòn đánh, họ sẽ gây 25 - 80 (dựa trên Giai Đoạn hiện tại) sát thương phép lên kẻ địch gần đó (1 giây hồi chiêu).",
+      "tags": [
+        "ap",
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_ElectrochargeII",
+      "name": "Tụ Điện II",
+      "tier": "C",
+      "description": "Mỗi khi đồng minh nhận 4 đòn đánh, họ sẽ gây 55 - 110 (dựa trên Giai Đoạn hiện tại) sát thương phép lên kẻ địch gần đó (1 giây hồi chiêu).",
+      "tags": [
+        "ap",
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_EpicRolldown",
+      "name": "Xúc Xắc Hoành Tráng",
+      "tier": "A+",
+      "description": "Khi đạt Cấp 8, nhận 20 lượt đổi Cửa Hàng. Giải Vô Địch Runeterra Tái Hợp, 2023",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_Epoch",
+      "name": "Kỷ Nguyên",
+      "tier": "A",
+      "description": "Ngay lập tức, và khi bắt đầu mỗi giai đoạn, nhận 4 XP và 2 lượt đổi miễn phí.",
+      "tags": [
+        "fast_level"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_EpochPlus",
+      "name": "Kỷ Nguyên+",
+      "tier": "B+",
+      "description": "Ngay lập tức, và khi bắt đầu mỗi giai đoạn, nhận 8 XP và 2 lượt đổi miễn phí.",
+      "tags": [
+        "fast_level"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_Espresso",
+      "name": "Espresso",
+      "tier": "B+",
+      "description": "Nhận 1 Cung Gỗ. Đội của bạn nhận thêm 10% Tốc Độ Đánh. Sau 12 giây giao tranh, tăng lượng này lên 30%.",
+      "tags": [
+        "ad",
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_ExclusiveCustomization",
+      "name": "Lựa Chọn Độc Quyền",
+      "tier": "A+",
+      "description": "Nhận 1 Rương Trang Bị May Mắn, 1 Nam Châm Ma Thuật và 7 vàng.",
+      "tags": [
+        "economy",
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_ExpectedUnexpectedness",
+      "name": "Kỳ Vọng Bất Ngờ",
+      "tier": "A+",
+      "description": "Ngay bây giờ và khi bắt đầu 2 giai đoạn tiếp theo, đổ 3 xúc xắc. Nhận nhiều loại phần thưởng dựa trên tổng số đổ được.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_Expedition",
+      "name": "Cuộc Viễn Chinh",
+      "tier": "B",
+      "description": "Khi bắt đầu mỗi vòng đấu, mất đi vị tướng ở ô ngoài cùng bên phải hàng dự bị. Sau khi tổng giá tướng mất đi theo cách này là 33 vàng, nhận một phần thưởng mạnh mẽ. Nhận ngay 1 tướng 3 vàng.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_ExtraBuckles",
+      "name": "Khóa Dự Phòng",
+      "tier": "B",
+      "description": "Nhận 1 Đai Khổng Lồ. Sau khi các tướng của bạn chịu 75000 sát thương, nhận thêm 2 Đai Khổng Lồ.",
+      "tags": [
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_FeelingLucky",
+      "name": "Cảm Thấy May Mắn",
+      "tier": "B+",
+      "description": "Nhận 12 vàng, sau đó tung đồng xu. Nếu ra mặt ngửa, nhận thêm 4 vàng.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_FeelingLuckyPlus",
+      "name": "Cảm Thấy May Mắn+",
+      "tier": "A+",
+      "description": "Nhận 18 vàng, sau đó tung đồng xu. Nếu ra mặt ngửa, nhận thêm 6 vàng.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_FighterApprentice",
+      "name": "Đấu Sĩ Tập Sự",
+      "tier": "B",
+      "description": "Nhận Găng Đấu Tập. Sau 3 giao tranh người chơi, nhận 1 Giáp Lưới.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_FighterFlight",
+      "name": "Phi Đội Đấu Sĩ",
+      "tier": "B",
+      "description": "Tướng Đấu Sĩ và Sát Thủ của bạn di chuyển nhanh hơn và nhận 10% Tốc Độ Đánh. Các hiệu ứng thưởng này được nhân đôi khi còn dưới 50% Máu.",
+      "tags": [
+        "ad",
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_FighterFlightII",
+      "name": "Phi Đội Đấu Sĩ II",
+      "tier": "B",
+      "description": "Tướng Đấu Sĩ và Sát Thủ của bạn di chuyển nhanh hơn và nhận 18% Tốc Độ Đánh. Các hiệu ứng thưởng này được nhân đôi khi còn dưới 50% Máu.",
+      "tags": [
+        "ad",
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_FindYourCenter",
+      "name": "Tiền Vệ Trung Tâm",
+      "tier": "C",
+      "description": "Tướng bắt đầu giao tranh ở chính giữa hàng trên sẽ được nhận 15% Khuếch Đại Sát Thương và 25% Máu tối đa.",
+      "tags": [
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_Flexible",
+      "name": "Linh Hoạt",
+      "tier": "S",
+      "description": "Nhận 1 Ấn ngẫu nhiên. Khi bắt đầu mỗi Giai Đoạn, nhận 1 Ấn ngẫu nhiên. Đội của bạn nhận 18 Máu với mỗi Ấn mà họ đang mang.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_FlowingTears",
+      "name": "Lệ Lưu Ly",
+      "tier": "A",
+      "description": "Nhận 1 Nước Mắt Nữ Thần. Sau khi các tướng của bạn tiêu tốn 7000 Năng Lượng, nhận thêm 2 Nước Mắt Nữ Thần.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_FocusedFire",
+      "name": "Tập Trung Hỏa Lực",
+      "tier": "B",
+      "description": "Đội của bạn nhận thêm 10% Sức Mạnh Công Kích. Cứ mỗi 5 giây, họ nhận thêm 4% nữa.",
+      "tags": [
+        "ad",
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_ForgeAFriend",
+      "name": "Chế Tạo Bằng Hữu",
+      "tier": "C",
+      "description": "Tướng 1 vàng tiếp theo bạn mua được nâng lên 3 sao. Nhận 5 vàng.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_ForgedInStrength",
+      "name": "Tôi Luyện Sức Mạnh",
+      "tier": "B+",
+      "description": "Nhận 1 Tạo Tác ngẫu nhiên. Khi bạn xuống dưới 35 Máu, nhận thêm 1 Tạo Tác ngẫu nhiên, 1 trang bị hoàn chỉnh ngẫu nhiên, và 3 trang bị thành phần ngẫu nhiên. Giải Vô Địch Remix Rumble, 2023",
+      "tags": [
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_FourFourTime",
+      "name": "Nhịp 4/4",
+      "tier": "B",
+      "description": "Nhận 4 vàng, 4 Máu Người Chơi, và 4 lượt đổi ngay bây giờ, cùng 1 tướng 4 vàng ngẫu nhiên trong 4 vòng đấu.",
+      "tags": [
+        "economy",
+        "health"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_FrontlineFoundation",
+      "name": "Củng Cố Tuyến Trước",
+      "tier": "B",
+      "description": "Nhận 1 tướng Đỡ Đòn 1 vàng 2 sao và 1 Ấn phù hợp với hệ của tướng đó.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_FutureFocused",
+      "name": "Định Hướng Tương Lai",
+      "tier": "B+",
+      "description": "Linh Thú của bạn mất 20 Máu, nhưng sau 5 giao tranh người chơi, nhận 3 tướng 4 vàng và 5 vàng.",
+      "tags": [
+        "economy",
+        "health"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_Gain21GoldPlus",
+      "name": "Nhận 28 Vàng+",
+      "tier": "B",
+      "description": "Nhận 28 vàng.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_GainGold",
+      "name": "Nhận 21 Vàng",
+      "tier": "B",
+      "description": "Nhận 21 vàng.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_GatheringStorm",
+      "name": "Cuồng Phong Tích Tụ",
+      "tier": "C",
+      "description": "Các tướng Pentakill của bạn nhận vĩnh viễn 8 Máu mỗi khi tộc/hệ Pentakill hành quyết một kẻ địch. Nhận 1 Olaf, 1 Gnar và 1 Karthus.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_GiantAndMighty",
+      "name": "To Lớn & Mạnh Mẽ",
+      "tier": "B+",
+      "description": "Đội của bạn hóa lớn, được tăng 225 Máu và 10% Máu tối đa.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_GildedSteel",
+      "name": "Thép Mạ Vàng",
+      "tier": "A",
+      "description": "Nhận 2 tướng 5 vàng. Nếu bạn triển khai ít nhất 1 tướng 5 vàng, các tướng từ 1 đến 4 vàng của bạn nhận được 8% Chống Chịu. Tactician’s Crown K.O. Đại Chiến Anh Hùng, 2025",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_GlassCannonI",
+      "name": "Lấy Công Bù Thủ",
+      "tier": "B+",
+      "description": "Đồng minh bắt đầu giao tranh ở hàng sau sẽ khởi đầu với 80% Máu nhưng được tăng 16% Khuếch Đại Sát Thương.",
+      "tags": [
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_GlassCannon_Gold",
+      "name": "Lấy Công Bù Thủ II",
+      "tier": "B+",
+      "description": "Đồng minh bắt đầu giao tranh ở hàng sau sẽ khởi đầu với 80% Máu nhưng được tăng 25% Khuếch Đại Sát Thương.",
+      "tags": [
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_Glitterbomb19_RerollExe",
+      "name": "reroll.exe",
+      "tier": "B+",
+      "description": "Khi bắt đầu mỗi giai đoạn, bao gồm cả giai đoạn này, nhận 2 lượt đổi miễn phí, cộng thêm 1 cho mỗi 250 Hyperpop Phấn Khích bạn có. Nhận 1 Ziggs 2 sao.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_GoldDestiny",
+      "name": "Vận Mệnh Vàng",
+      "tier": "A",
+      "description": "Nhận 1 Nâng Cấp Vàng ngẫu nhiên và 3 vàng.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_GoldDestinyPlus",
+      "name": "Vận Mệnh Vàng+",
+      "tier": "A",
+      "description": "Nhận 1 Nâng Cấp Vàng ngẫu nhiên và 5 vàng.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_GoldenEgg",
+      "name": "Rồng Đẻ Trứng Vàng",
+      "tier": "C",
+      "description": "Nhận 1 trứng vàng nở ra sau 11 vòng đấu, cho lượng lớn báu vật. Chiến thắng vòng giao tranh người chơi sẽ đẩy nhanh thời gian nở trứng thêm 1 vòng đấu.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_GoldenGamble",
+      "name": "Ván Cược Hoàng Kim",
+      "tier": "A",
+      "description": "Nhận 2 vàng và tung đồng xu. Nếu ra mặt ngửa, nhận 1 Rương Trang Bị Ánh Sáng May Mắn. Nếu ra mặt sấp, nhận 2 Gói Trang Bị Hoàn Chỉnh.",
+      "tags": [
+        "economy",
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_GoldenGamblePlus",
+      "name": "Ván Cược Hoàng Kim+",
+      "tier": "A",
+      "description": "Nhận 3 vàng và tung đồng xu. Nếu ra mặt ngửa, nhận 1 Rương Trang Bị Ánh Sáng May Mắn. Nếu ra mặt sấp, nhận 2 Gói Trang Bị Hoàn Chỉnh.",
+      "tags": [
+        "economy",
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_GoldenGamblePlusPlus",
+      "name": "Ván Cược Hoàng Kim++",
+      "tier": "B+",
+      "description": "Nhận 6 vàng và tung đồng xu. Nếu ra mặt ngửa, nhận 1 Rương Trang Bị Ánh Sáng May Mắn. Nếu ra mặt sấp, nhận 2 Gói Trang Bị Hoàn Chỉnh.",
+      "tags": [
+        "economy",
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_GoodFOURtune",
+      "name": "May Mắn Nhân Bốn",
+      "tier": "B",
+      "description": "Mở một cửa hàng gồm các tướng 4 vàng 2 sao. Bạn chỉ có thể mua 1. Nhận 16 vàng.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_GoodForSomething",
+      "name": "Được Cái Này Mất Cái Kia",
+      "tier": "B",
+      "description": "Tướng không mang trang bị có 45% xác suất rơi ra 1 vàng khi hy sinh.",
+      "tags": [
+        "economy",
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_GroupHug1",
+      "name": "Ôm Tập Thể",
+      "tier": "B+",
+      "description": "Bắt đầu giao tranh: Đồng minh sẽ tăng cho các đồng minh liền kề khác 7 Giáp và Kháng Phép. Hiệu ứng này có thể cộng dồn.",
+      "tags": [
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_GroupHugII",
+      "name": "Ôm Tập Thể II",
+      "tier": "B+",
+      "description": "Bắt đầu giao tranh: Đồng minh sẽ tăng cho các đồng minh liền kề khác 10 Giáp và Kháng Phép. Hiệu ứng này có thể cộng dồn.",
+      "tags": [
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_HardBargain",
+      "name": "Thương Vụ Khó Xơi",
+      "tier": "B",
+      "description": "Bạn không thể chọn phần thưởng trong Vòng Đi Chợ. Nhận thêm 6 máu người chơi và 8 vàng mỗi vòng đi chợ. Khi bạn không chọn Phần Thưởng Ở Vòng Đi Chợ, bạn sẽ được trao 1 tướng chưa có người chọn cùng trang bị đi kèm.",
+      "tags": [
+        "economy",
+        "items",
+        "health"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_HealingOrbsI",
+      "name": "Cầu Hồi Phục",
+      "tier": "B",
+      "description": "Khi 1 kẻ địch bị hạ gục, 1 đồng minh gần đó sẽ được hồi 250 Máu.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_HealingOrbsII",
+      "name": "Cầu Hồi Phục II",
+      "tier": "B",
+      "description": "Khi 1 kẻ địch bị hạ gục, 1 đồng minh gần đó sẽ được hồi 575 Máu.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_HeartOfSteel",
+      "name": "Trái Tim Sắt Đá",
+      "tier": "B",
+      "description": "Nhận 1 Trái Tim Kiên Định. Mỗi 10 giây mà chủ sở hữu sống sót trong giao tranh, Trái Tim Kiên Định nhận thêm vĩnh viễn 18 Máu tối đa.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_HeartsteelPrismaticTour",
+      "name": "Heartsteel Nhạc Hội Muôn Màu",
+      "tier": "D",
+      "description": "Nhận Nhiệm Vụ Kim Cương Heartsteel, 3 tướng Heartsteel, 1 Rương Trang Bị May Mắn và 7 vàng. Để các đồng đội Heartsteel gây sát thương, chặn sát thương và hồi máu khi đang kích hoạt 7 Heartsteel!",
+      "tags": [
+        "economy",
+        "combat",
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_HeartsteelPrismaticTourPlus",
+      "name": "Heartsteel Nhạc Hội Muôn Màu+",
+      "tier": "D",
+      "description": "Nhận Nhiệm Vụ Kim Cương Heartsteel, 3 tướng Heartsteel, 3 trang bị thành phần và 2 vàng. Để các đồng minh Heartsteel gây sát thương, chặn sát thương và hồi máu khi đang kích hoạt 7 Heartsteel!",
+      "tags": [
+        "economy",
+        "combat",
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_Heavenscale19_TheImmortalJourney",
+      "name": "Hành Trình Bất Tử",
+      "tier": "D",
+      "description": "Nhận 1 Xayah, 1 Ngọn Giáo Shojin và 10 vàng.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_HedgeFund",
+      "name": "Quỹ Phòng Hộ",
+      "tier": "C",
+      "description": "Nhận 22 vàng. Lợi tức tối đa của bạn tăng lên thành 10.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_HeroicGrabBag",
+      "name": "Túi Đồ Siêu Hùng",
+      "tier": "B",
+      "description": "Nhận 2 Máy Sao Chép Tướng Cỡ Nhỏ. Nhận 6 vàng.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_HeroicGrabBagPlus",
+      "name": "Túi Đồ Siêu Hùng+",
+      "tier": "A",
+      "description": "Nhận 2 Máy Sao Chép Tướng Cỡ Nhỏ. Nhận 8 vàng.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_HeroicGrabBagPlusPlus",
+      "name": "Túi Đồ Siêu Hùng++",
+      "tier": "A+",
+      "description": "Nhận 2 Máy Sao Chép Tướng Cỡ Nhỏ. Nhận 14 vàng.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_HesElectric",
+      "name": "Anh Chàng Sấm Sét",
+      "tier": "A",
+      "description": "Nhận 1 Kennen. Kennen mạnh nhất của bạn trở thành Sát Thủ Phép, vĩnh viễn cộng thêm Sát Thương Chuẩn vào Kỹ Năng của mình khi hạ gục kẻ địch.",
+      "tags": [
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_HighRolling",
+      "name": "Đặt Cược Rủi Ro",
+      "tier": "A+",
+      "description": "Khi tướng Ngoại Đạo tiêu diệt kẻ địch, có cơ hội rớt ra báu vật, xác suất tăng theo Tỉ Lệ Chí Mạng. Giá trị của báu vật cũng có thể chí mạng, cho ra báu vật còn giá trị hơn. Nhận 1 Qiyana.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_HoldTheLine",
+      "name": "Giữ Vững Hàng Ngũ",
+      "tier": "A",
+      "description": "Các đồng minh ở 2 hàng sau nhận 11% Sức Mạnh Phép Thuật và 11% Sức Mạnh Công Kích với mỗi đồng minh bắt đầu giao tranh ở hàng trên.",
+      "tags": [
+        "ad",
+        "ap",
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_Hustler",
+      "name": "Sống Vội",
+      "tier": "C",
+      "description": "Bạn không còn lợi tức, nhưng sẽ nhận 3 vàng khi bắt đầu mỗi vòng giao tranh người chơi. Nhận ngay 3 vàng. Lợi tức là lượng vàng bạn nhận được thêm từ mỗi 10 vàng bạn giữ lại.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_InfinityProtection",
+      "name": "Bảo Hộ Vô Tận",
+      "tier": "A+",
+      "description": "Nhận ngay 5 vàng. Tại Vòng 3-7, nhận 1 Tam Luyện Kiếm. Tam Luyện Kiếm trao cho các đồng minh cùng hàng một lá chắn bằng 15% Máu. Giải Vô Địch Quái Vật Tấn Công, 2023",
+      "tags": [
+        "economy",
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_InvestedPlus",
+      "name": "Đầu Tư+",
+      "tier": "B+",
+      "description": "Nhận 26 vàng. Khi bắt đầu mỗi vòng đấu, nhận 1 lượt làm mới Cửa Hàng với mỗi 10 vàng vượt hơn 50 (tối đa 80 vàng).",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_InvestedPlusPlus",
+      "name": "Đầu Tư++",
+      "tier": "A+",
+      "description": "Nhận 45 vàng. Khi bắt đầu mỗi vòng đấu, nhận 1 lượt làm mới Cửa Hàng với mỗi 10 vàng vượt hơn 50 (tối đa 80 vàng).",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_InvestmentStrategy",
+      "name": "Chiến Thuật Đầu Tư II",
+      "tier": "B",
+      "description": "Tướng của bạn nhận thêm vĩnh viễn 10 máu tối đa với mỗi vàng lợi tức bạn kiếm được. Lợi tức tối đa của bạn được tăng thêm 2. Nhận ngay 6 vàng.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_InvestmentStrategyI",
+      "name": "Chiến Thuật Đầu Tư",
+      "tier": "B",
+      "description": "Tướng của bạn nhận thêm vĩnh viễn 8 máu tối đa với mỗi vàng lợi tức bạn kiếm được. Nhận ngay 3 vàng.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_IonicSpark19_ForeverBurningBrighter",
+      "name": "Mãi Mãi Cháy Sáng",
+      "tier": "B",
+      "description": "Các tướng Ionic Spark của bạn nhận 5% Sức Mạnh Công Kích và Sức Mạnh Phép Thuật, tăng vĩnh viễn thêm 1% với mỗi 50 món quà từ người hâm mộ. Nhận 1 Elise, 1 Yunara và 1 Annie.",
+      "tags": [
+        "ad",
+        "ap",
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_IonicSpark19_LightUpTheSky",
+      "name": "Thắp Sáng Bầu Trời",
+      "tier": "A",
+      "description": "Sau mỗi 3 giây, 3 kẻ địch có Máu cao nhất chịu sát thương phép bằng 5% Máu tối đa + 1% với mỗi tướng Ionic Spark bạn đang triển khai. Nhận 1 Elise, 1 Yunara và 1 Annie.",
+      "tags": [
+        "ap",
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_IonicSpark19_OurHeartsAligned",
+      "name": "Trái Tim Hòa Nhịp",
+      "tier": "B",
+      "description": "Mỗi khi các tướng Ionic Spark tiêu hao tổng cộng 650 Năng Lượng, họ nhận được Lá Chắn bằng 10% Máu tối đa trong 6 giây. Nhận 1 Elise, 1 Yunara và 1 Annie.",
+      "tags": [
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_IonicSparkPrismaticTour",
+      "name": "Nhạc Hội Muôn Màu Ionic Spark",
+      "tier": "D",
+      "description": "Nhận Nhiệm Vụ Kim Cương Ionic Spark, 3 tướng Ionic Spark, 1 Rương Trang Bị May Mắn và 7 vàng. Khi 7 Ionic Spark đang kích hoạt, thu thập chữ ký album trong 10 vòng đấu, rồi triển khai 10 Ionic Spark!",
+      "tags": [
+        "economy",
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_IonicSparkPrismaticTourPlus",
+      "name": "Ionic Spark Nhạc Hội Muôn Màu+",
+      "tier": "D",
+      "description": "Nhận Nhiệm Vụ Kim Cương Ionic Spark, 3 tướng Ionic Spark, 2 trang bị thành phần và 10 vàng. Khi kích hoạt 7 Ionic Spark, thu thập chữ ký album trong 10 vòng, sau đó triển khai 10 Ionic Spark!",
+      "tags": [
+        "economy",
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_IronAssets",
+      "name": "Kho Báu Sắt",
+      "tier": "B+",
+      "description": "Nhận 1 gói trang bị thành phần và 3 vàng.",
+      "tags": [
+        "economy",
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_ItemGrabBag1",
+      "name": "Tiếp Tế Trang Bị",
+      "tier": "B",
+      "description": "Nhận 1 trang bị hoàn chỉnh ngẫu nhiên.",
+      "tags": [
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_ItsMeBaby",
+      "name": "Là Ta Đây",
+      "tier": "B",
+      "description": "Nhận 1 ô vô địch ở góc dưới bên phải. Tướng bên trong nhận 15% Khuếch Đại Sát Thương và 15% Tốc Độ Đánh, đồng thời rơi ra 1 vàng mỗi 5 lần tham gia hạ gục. Tactician's Crown Truyền Thuyết & Huyền Thoại, 2026",
+      "tags": [
+        "economy",
+        "ad",
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_Jazz19_DigOnThis",
+      "name": "Tận Hưởng Nào",
+      "tier": "A",
+      "description": "Các tướng Jazz của bạn nhận thêm 150% Máu và Khuếch Đại Sát Thương từ tộc/hệ Jazz. Nhận 1 Lucian và 1 Galio.",
+      "tags": [
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_JeweledLotus",
+      "name": "Khảm Bảo Thạch",
+      "tier": "B+",
+      "description": "Đội của bạn nhận 15% Tỉ Lệ Chí Mạng và Chuẩn Xác. Chuẩn Xác: Sát thương kỹ năng có thể chí mạng. Chỉ số Chuẩn Xác cộng thêm tăng 10% Sát Thương Chí Mạng.",
+      "tags": [
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_JeweledLotusII",
+      "name": "Khảm Bảo Thạch II",
+      "tier": "A",
+      "description": "Đội của bạn nhận 25% Tỉ Lệ Chí Mạng, 10% Sát Thương Chí Mạng và Chuẩn Xác . Chuẩn Xác: Sát thương kỹ năng có thể chí mạng. Chỉ số Chuẩn Xác cộng thêm tăng 10% Sát Thương Chí Mạng.",
+      "tags": [
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_KDA19_RunningWild",
+      "name": "Tả Xung Hữu Đột",
+      "tier": "B",
+      "description": "Khi Bắt Đầu Giao Tranh, 2 tướng K/DA mạnh nhất không có 3 trang bị của bạn sẽ nhận một trang bị khuyên dùng tạm thời và 30 Máu. Nhận 1 Neeko và 1 Lillia.",
+      "tags": [
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_KDA19_StarPower",
+      "name": "Sức Mạnh Siêu Sao",
+      "tier": "B+",
+      "description": "Khi bạn nâng 1 tướng K/DA lên 2 sao, nhận miễn phí 1 tướng K/DA. Nhận 1 Lillia và 1 Neeko.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_KDAPrismaticTour",
+      "name": "Nhạc Hội Muôn Màu K/DA",
+      "tier": "D",
+      "description": "Nhận Nhiệm Vụ Kim Cương K/DA, 3 tướng K/DA, 2 Máy Sao Chép Tí Hon, 1 Máy Sao Chép Tướng Cỡ Nhỏ và 10 vàng. Đạt 21 cấp sao tướng K/DA!",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_KDAPrismaticTourPlus",
+      "name": "K/DA Nhạc Hội Muôn Màu+",
+      "tier": "D",
+      "description": "Nhận Nhiệm Vụ Kim Cương K/DA, 3 tướng K/DA, 1 Máy Sao Chép Tí Hon, 1 Máy Sao Chép Tướng Cỡ Nhỏ và 6 lượt làm mới miễn phí. Đạt 21 cấp sao tướng K/DA!",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_KeepingTempo",
+      "name": "Giữ Nhịp",
+      "tier": "D",
+      "description": "Sau khi thắng giao tranh người chơi, nhận một lượt đổi Cửa Hàng miễn phí.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_KickStart",
+      "name": "Khởi Động Nhanh",
+      "tier": "B",
+      "description": "Nhận 1 tướng 2 vàng 2 sao ngẫu nhiên và 1 vàng.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_Kingslayer",
+      "name": "Đồ Vương",
+      "tier": "B+",
+      "description": "Sau khi thắng giao tranh người chơi, nhận 1 vàng. Nếu đối thủ có nhiều máu hơn bạn, thay vào đó nhận 6 Vàng. Nhận 1 vàng.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_KnowledgeDownload",
+      "name": "Tải Xuống Tri Thức",
+      "tier": "A+",
+      "description": "Nhận 20 XP.",
+      "tags": [
+        "fast_level"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_KnowledgeDownloadII",
+      "name": "Tải Xuống Tri Thức II",
+      "tier": "A+",
+      "description": "Nhận 30 XP.",
+      "tags": [
+        "fast_level"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_LateGameScaling",
+      "name": "Thăng Tiến Cuối Trận",
+      "tier": "A+",
+      "description": "Nhận 2 XP khi bắt đầu vòng giao tranh người chơi. Các tướng 5 vàng của bạn nhận thêm 12% Máu và 12% Tốc Độ Đánh. Tactician's Crown Thành Phố Công Nghệ, 2025",
+      "tags": [
+        "fast_level",
+        "ad",
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_LateGameSpecialist",
+      "name": "Hướng Đến Hồi Kết",
+      "tier": "B+",
+      "description": "Khi bạn đạt Cấp 9, nhận 27 vàng.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_LatentForge",
+      "name": "Lò Rèn Tiềm Ẩn",
+      "tier": "B",
+      "description": "Sau 8 giao tranh người chơi, nhận 1 Gói Trang Bị Tạo Tác.",
+      "tags": [
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_LegionOfThrees",
+      "name": "Quân Đoàn 3 Sao",
+      "tier": "B+",
+      "description": "Nhận 1 Ấn ngẫu nhiên. Các tướng 3 vàng của bạn và mọi đồng minh được trang bị Ấn nhận 150 Máu và 12% Tốc Độ Đánh. Giải Vô Địch Ngày Phán Quyết, 2021",
+      "tags": [
+        "ad",
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_LevelUp",
+      "name": "Thăng Cấp!",
+      "tier": "C",
+      "description": "Khi bạn mua XP, nhận thêm 2 XP. Ngay lập tức nhận 10 XP.",
+      "tags": [
+        "fast_level"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_LifeguardOnDuty",
+      "name": "Cứu Hộ Sẵn Sàng",
+      "tier": "A",
+      "description": "Nhận 1 Renekton. Renekton mạnh nhất của bạn trở thành một Đấu Sĩ Vật Lý, bắt đầu giao tranh bằng cách tắm nắng và sẽ lao vào hành động khi một đồng minh gặp nguy hiểm.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_LivingForge",
+      "name": "Chế Tạo Tại Chỗ",
+      "tier": "B+",
+      "description": "Nhận 1 Gói Trang Bị Tạo Tác ngay lập tức và sau mỗi 10 giao tranh người chơi.",
+      "tags": [
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_LuckyGloves",
+      "name": "Đo Ni Đóng Giày",
+      "tier": "B+",
+      "description": "Găng Đạo Tặc sẽ luôn cho tướng của bạn những trang bị lý tưởng. Nhận 2 Găng Đấu Tập và 4 vàng.",
+      "tags": [
+        "economy",
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_LuckyGlovesPlus",
+      "name": "Đo Ni Đóng Giày+",
+      "tier": "A",
+      "description": "Găng Đạo Tặc sẽ luôn cho tướng của bạn những trang bị lý tưởng. Nhận ngay 2 Găng Đấu Tập, nhận thêm 1 găng sau 4 giao tranh người chơi.",
+      "tags": [
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_LuxurySubscription",
+      "name": "Gói Đăng Ký Hạng Sang",
+      "tier": "C",
+      "description": "Nhận 1 gói quà chứa 1 tướng 5 vàng, 1 tướng 1 vàng 2 sao và 5 vàng. Khi bắt đầu 2 giai đoạn tiếp theo, nhận gói quà này một lần nữa.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_MadScience",
+      "name": "Khoa Học Điên Rồ",
+      "tier": "A+",
+      "description": "Mỗi đồng minh ngẫu nhiên trở thành khổng lồ hoặc tí hon. Đơn vị khổng lồ nhận 12% Máu tối đa cũng như 20% Sức Mạnh Công Kích và Sức Mạnh Phép Thuật. Đơn vị tí hon nhận 11% Chống Chịu và 20% Tốc Độ Đánh",
+      "tags": [
+        "ad",
+        "ap",
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_MagicRoll",
+      "name": "Xúc Xắc Ma Pháp",
+      "tier": "B+",
+      "description": "Đổ 3 xúc xắc. Nhận nhiều loại phần thưởng dựa trên tổng số đã đổ được.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_MakeshiftArmor1",
+      "name": "Giáp Tự Chế",
+      "tier": "C",
+      "description": "Các tướng không mang trang bị nhận 30 Giáp và Kháng Phép.",
+      "tags": [
+        "combat",
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_MakeshiftArmorII",
+      "name": "Giáp Tự Chế II",
+      "tier": "C",
+      "description": "Các tướng không mang trang bị nhận 50 Giáp và Kháng Phép.",
+      "tags": [
+        "combat",
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_MarksmanApprentice",
+      "name": "Xạ Thủ Tập Sự",
+      "tier": "A",
+      "description": "Nhận 1 Cung Gỗ. Sau 3 giao tranh người chơi, nhận 1 Kiếm B.F.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_MaxBuild",
+      "name": "Đội Hình Tối Ưu",
+      "tier": "B+",
+      "description": "Nhận 10 lượt đổi Cửa Hàng miễn phí. Khi bạn đạt cấp 9, nhận 3 lượt làm mới Cửa Hàng miễn phí và 1 Máy Sao Chép Tướng. Giải Vô Địch Thiên Hà, 2020",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_Min_Max",
+      "name": "Tối Đa Hóa",
+      "tier": "B+",
+      "description": "Nhận 1 Nam Châm Hoàng Kim, 4 trang bị thành phần ngẫu nhiên và 4 vàng.",
+      "tags": [
+        "economy",
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_MissedConnections",
+      "name": "Kết Nối Gián Đoạn",
+      "tier": "A",
+      "description": "Nhận 1 bản sao của mỗi tướng 1 vàng.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_MoneyHungryPlus",
+      "name": "Cơn Khát Vàng+",
+      "tier": "B+",
+      "description": "Nhận 13 vàng ngay lập tức, sau đó nhận thêm 7 vàng vào khởi đầu mỗi giai đoạn. Nhặt vàng sẽ khiến Linh Thú của bạn to hơn.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_MoneyHungry_NotBroken",
+      "name": "Cơn Khát Vàng",
+      "tier": "B+",
+      "description": "Nhận 7 vàng ngay lập tức, sau đó nhận thêm 7 vàng vào khởi đầu mỗi giai đoạn. Nhặt vàng sẽ khiến Linh Thú của bạn to hơn.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_MoneyMonsoon",
+      "name": "Bão Vàng",
+      "tier": "A+",
+      "description": "Nhận 7 vàng ngay bây giờ và mỗi vòng đấu cho đến hết trận.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_NestingAnvils",
+      "name": "Gói Trang Bị Bất Ngờ",
+      "tier": "A",
+      "description": "Nhận 1 Gói Trang Bị Tạo Tác. Sau khi bạn mở nó, nhận 1 Gói Trang Bị Thành Phần. Sau khi bạn mở thứ đó, nhận 6 vàng.",
+      "tags": [
+        "economy",
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_NestingAnvilsPlus",
+      "name": "Gói Trang Bị Bất Ngờ+",
+      "tier": "A",
+      "description": "Nhận 1 Gói Trang Bị Tạo Tác. Sau khi bạn mở nó, nhận 1 Gói Trang Bị Thành Phần. Sau khi bạn mở thứ đó, nhận 8 vàng.",
+      "tags": [
+        "economy",
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_NoScoutNoPivot",
+      "name": "NHẮM MẮT CHƠI BỪA",
+      "tier": "C",
+      "description": "Các tướng tham gia giao tranh người chơi không thể được đưa về hàng chờ hoặc bán. Tướng của bạn nhận 1% Máu, 1% Sức Mạnh Công Kích và Sức Mạnh Phép Thuật sau giao tranh người chơi.",
+      "tags": [
+        "ad",
+        "ap",
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_Oceansong19_EconAugment",
+      "name": "Kho Báu Được Khai Quật",
+      "tier": "C",
+      "description": "Sau giao tranh người chơi, mỗi tướng Beach Pop khác nhau được cường hóa bởi một nhạc cụ Beach Pop có tỉ lệ tìm thấy báu vật! Nhận 1 Taric, 1 Zoe và 1 Renekton.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_OneBuffTwoBuff",
+      "name": "Một Bùa, Hai Bùa",
+      "tier": "A",
+      "description": "Nhận 1 Bùa Đỏ, 1 Bùa Xanh và 1 Máy Sao Chép Tướng.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_OneTwosThree",
+      "name": "Một, Hai, Ba",
+      "tier": "C",
+      "description": "Nhận 2 tướng 1 vàng, 2 tướng 2 vàng và 1 tướng 3 vàng.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_PandorasBench",
+      "name": "Hàng Chờ Pandora",
+      "tier": "S",
+      "description": "Ở đầu mỗi vòng đấu, các tướng ở 3 ô ngoài cùng bên phải hàng chờ sẽ được chuyển đổi thành tướng ngẫu nhiên cùng giá tiền. Nhận 1 vàng.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_PandorasBox",
+      "name": "Hộp Pandora",
+      "tier": "D",
+      "description": "Tất cả tướng trên sân đấu của bạn sẽ vĩnh viễn chuyển thành tướng ngẫu nhiên với giá cao hơn 1 bậc (tối đa 5). Sau đó rèn lại tất cả trang bị của bạn, nhận 1 nâng cấp vàng ngẫu nhiên và nhận 1 trang bị hoàn chỉnh ngẫu nhiên.",
+      "tags": [
+        "economy",
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_PandorasItems",
+      "name": "Trang Bị Pandora",
+      "tier": "B",
+      "description": "Bắt đầu vòng đấu: Các trang bị trên hàng chờ được đánh tráo ngẫu nhiên. Nhận 1 trang bị thành phần ngẫu nhiên.",
+      "tags": [
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_PandorasItemsII",
+      "name": "Trang Bị Pandora II",
+      "tier": "B",
+      "description": "Bắt đầu vòng đấu: Các trang bị trên hàng chờ được đánh tráo ngẫu nhiên. Nhận 2 trang bị thành phần ngẫu nhiên và 1 vàng.",
+      "tags": [
+        "economy",
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_PandorasItemsIII",
+      "name": "Trang Bị Pandora III",
+      "tier": "A",
+      "description": "Bắt đầu vòng đấu: Các trang bị trên hàng chờ được đánh tráo ngẫu nhiên. Nhận 1 trang bị Ánh Sáng.",
+      "tags": [
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_PandorasItemsIIPlus",
+      "name": "Trang Bị Pandora II+",
+      "tier": "B",
+      "description": "Bắt đầu vòng đấu: Các trang bị trên hàng chờ được đánh tráo ngẫu nhiên. Nhận 2 trang bị thành phần ngẫu nhiên và 4 vàng.",
+      "tags": [
+        "economy",
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_PandorasItemsIIPlusPlus",
+      "name": "Trang Bị Pandora II++",
+      "tier": "D",
+      "description": "Bắt đầu vòng đấu: Các trang bị trên hàng chờ được đánh tráo ngẫu nhiên. Nhận 2 trang bị thành phần ngẫu nhiên và 7 vàng.",
+      "tags": [
+        "economy",
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_PartialAscension",
+      "name": "Bán Thăng Hoa",
+      "tier": "B+",
+      "description": "Sau 12 giây giao tranh, các tướng của bạn nhận thêm 20% Khuếch Đại Sát Thương.",
+      "tags": [
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_PatienceIsAVirtue",
+      "name": "Kiên Nhẫn Là Một Đức Tính",
+      "tier": "B",
+      "description": "Nhận ngay 5 lượt đổi lại. Mỗi vòng đấu, nhận 1 lượt đổi miễn phí nếu bạn không mua tướng ở vòng đấu trước.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_PatientStudy",
+      "name": "Kiên Nhẫn Học Tập",
+      "tier": "A",
+      "description": "Sau giao tranh người chơi, nhận thêm 2 XP nếu bạn thắng hoặc 3 XP nếu bạn thua.",
+      "tags": [
+        "fast_level"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_PentakillPrismaticTour",
+      "name": "Nhạc Hội Muôn Màu Pentakill",
+      "tier": "D",
+      "description": "Nhận Nhiệm Vụ Kim Cương Pentakill, 3 tướng Pentakill, 1 Rương Trang Bị May Mắn và 7 vàng. Khi kích hoạt mốc 7 Pentakill, hãy để Lightbringer hạ gục kẻ địch và đạt cấp 10!",
+      "tags": [
+        "economy",
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_PentakillPrismaticTourPlus",
+      "name": "Pentakill Nhạc Hội Muôn Màu+",
+      "tier": "D",
+      "description": "Nhận Nhiệm Vụ Kim Cương Pentakill, 3 tướng Pentakill, 2 trang bị thành phần và 10 vàng. Khi kích hoạt mốc 7 Pentakill, hãy để Lightbringer hạ gục kẻ địch và đạt cấp 10!",
+      "tags": [
+        "economy",
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_Pilfer",
+      "name": "Ăn Trộm",
+      "tier": "C",
+      "description": "Mỗi vòng đấu, nhận 1 bản sao 1 sao của tướng đầu tiên bạn tiêu diệt ở vòng giao tranh trước. Lần đầu tiên bạn nhận được số lượng tướng trị giá 21 vàng theo cách này, nhận 1 Găng Đạo Tặc.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_Pinata",
+      "name": "Piñata",
+      "tier": "D",
+      "description": "Nhận 1 Hình Nhân mang 3 Đai Khổng Lồ. Các hình nhân của bạn sẽ rơi ra 1 vàng với mỗi 700 sát thương gánh chịu.",
+      "tags": [
+        "economy",
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_PlotArmor",
+      "name": "Hào Quang Nhân Vật Chính",
+      "tier": "A",
+      "description": "Đội của bạn nhận 10 Giáp và Kháng Phép. Sau khi còn dưới 50% Máu, tăng hiệu ứng này lên thành 40 cho đến hết giao tranh.",
+      "tags": [
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_PortableForge",
+      "name": "Lò Rèn Thần Thoại",
+      "tier": "A",
+      "description": "Chọn 1 trong 4 Tạo Tác. Tạo Tác là những trang bị mạnh mẽ hơn với hiệu ứng đặc biệt.",
+      "tags": [
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_PrismaticDestiny",
+      "name": "Vận Mệnh Kim Cương",
+      "tier": "A",
+      "description": "Nhận 1 Nâng Cấp Kim Cương ngẫu nhiên và 2 vàng.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_PrismaticDestinyPlus",
+      "name": "Vận Mệnh Kim Cương+",
+      "tier": "A",
+      "description": "Nhận 1 Nâng Cấp Kim Cương ngẫu nhiên và 7 vàng.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_PrismaticTicket",
+      "name": "Vé Kim Cương",
+      "tier": "A+",
+      "description": "Mỗi khi cửa hàng được đổi lại, bạn có 45% tỉ lệ nhận được thêm 1 lượt đổi miễn phí.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_PromisedProtection",
+      "name": "Thệ Ước Bảo Hộ",
+      "tier": "A+",
+      "description": "Nhận 1 Lời Thề Hộ Vệ. Lời Thề Hộ Vệ cho chủ sở hữu thêm 20% Năng Lượng từ mọi nguồn và 175 Máu tối đa.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_PunchLine",
+      "name": "Cú Chốt",
+      "tier": "C",
+      "description": "Nhận 1 Sett. Sett mạnh nhất của bạn trở thành Đấu Sĩ Vật Lý với một cú đấm có thể hành quyết kẻ địch, hất bay chúng đi.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_PyramidScheme",
+      "name": "Mô Hình Đa Cấp Độ",
+      "tier": "S",
+      "description": "Sau khi giao đấu với một người chơi chưa nằm trong Mô Hình Đa Cấp Độ, đánh cắp 3 vàng từ họ và cho họ một bản sao yếu hơn của nâng cấp này. Bắt Đầu Vòng Đấu: Nhận 1 vàng với mỗi người chơi trong Mô Hình, hoặc 10 vàng nếu tất cả người chơi đều trong Mô Hình",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_QuickStreaks",
+      "name": "Tích Chuỗi Nhanh",
+      "tier": "B",
+      "description": "Bạn nhận được gấp đôi tiến trình chuỗi thắng và chuỗi thua. Nhận 2 vàng.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_RadiantRascal",
+      "name": "Quang Lân Tiểu Yêu",
+      "tier": "B+",
+      "description": "Nhận 1 trang bị Găng Đạo Tặc Ánh Sáng. Vật phẩm này sẽ lắp 2 trang bị Ánh Sáng ngẫu nhiên mỗi vòng đấu.",
+      "tags": [
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_RadiantRelic",
+      "name": "Kho Thần Tích",
+      "tier": "A",
+      "description": "Chọn 1 trong 5 Trang Bị Ánh Sáng. Nhận 1 Nam Châm Ma Thuật.",
+      "tags": [
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_RanduinsOmenAugment",
+      "name": "Khiên Băng Randuin",
+      "tier": "B",
+      "description": "Nhận 1 Khiên Băng Randuin, trang bị trao 33 Giáp & Kháng Phép cho chủ sở hữu và đồng minh trong phạm vi 1 ô.",
+      "tags": [
+        "combat",
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_RareCollection",
+      "name": "Bộ Sưu Tập Hiếm",
+      "tier": "B+",
+      "description": "Đội của bạn nhận 40 Máu và 3% Tốc Độ Đánh với mỗi tướng có thể mở khóa khác nhau được triển khai.",
+      "tags": [
+        "ad",
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_Recombobulator",
+      "name": "Xoay Bài Tự Động",
+      "tier": "B",
+      "description": "Tất cả tướng trên sân đấu của bạn sẽ vĩnh viễn chuyển thành tướng ngẫu nhiên với giá cao hơn 1 bậc (tối đa 5). Nhận 2 Nam Châm Ma Thuật và 3 lượt đổi miễn phí.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_Replication",
+      "name": "Nhân Bản",
+      "tier": "B",
+      "description": "Chọn 1 trong 3 trang bị thành phần. Trong 2 vòng đấu tiếp theo, nhận 1 bản sao của trang bị thành phần đó.",
+      "tags": [
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_ReunionShow",
+      "name": "Chương Trình Đoàn Tụ",
+      "tier": "C",
+      "description": "Nhận các tướng có tổng giá trị 10 vàng cùng chung 1 tộc/hệ.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_ReunionShowII",
+      "name": "Chương Trình Đoàn Tụ II",
+      "tier": "C",
+      "description": "Nhận các tướng có tổng giá trị 16 vàng cùng chung 1 tộc/hệ.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_RollingForDays",
+      "name": "Xúc Xắc Vô Tận",
+      "tier": "A",
+      "description": "Nhận 10 lượt đổi Cửa Hàng miễn phí.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_Royalties",
+      "name": "Tiền Bản Quyền",
+      "tier": "A+",
+      "description": "Nhận 1 Vương Miện Chiến Thuật và 2 vàng. Mỗi vòng đấu cho đến hết trận, nhận 2 vàng.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_SacrificialDummy",
+      "name": "Hình Nhân Hiến Tế",
+      "tier": "C",
+      "description": "Nhận 1 Hình Nhân với 60% Chống Chịu. Khi nó còn sống, mọi sát thương các tướng của bạn phải gánh chịu sẽ được chuyển hướng sang hình nhân.",
+      "tags": [
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_SalvageBin",
+      "name": "Nhà Máy Tái Chế",
+      "tier": "A",
+      "description": "Nhận 1 trang bị hoàn chỉnh ngẫu nhiên ngay lập tức, và 1 trang bị thành phần sau 8 vòng giao tranh người chơi. Bán tướng sẽ tách trang bị hoàn chỉnh của tướng đó ra thành trang bị thành phần (ngoại trừ các trang bị Chiến Thuật và Ấn).",
+      "tags": [
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_SalvageBinPlus",
+      "name": "Nhà Máy Tái Chế+",
+      "tier": "A",
+      "description": "Nhận 1 trang bị hoàn chỉnh ngẫu nhiên ngay lập tức, và 1 trang bị thành phần sau 4 vòng giao tranh người chơi. Bán tướng sẽ tách trang bị hoàn chỉnh của tướng đó ra thành trang bị thành phần (ngoại trừ các trang bị Chiến Thuật và Ấn).",
+      "tags": [
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_SeraphimsStaff",
+      "name": "Trượng Đại Thiên Sứ",
+      "tier": "B",
+      "description": "Nhận 1 Quyền Trượng Thiên Thần. Quyền Trượng Thiên Thần tăng thêm 2 Hồi Phục Năng Lượng nếu chủ sở hữu có 110% Sức Mạnh Phép Thuật trở lên.",
+      "tags": [
+        "ap"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_ShimmerscaleEssence",
+      "name": "Tinh Túy Kim Long",
+      "tier": "A+",
+      "description": "Nhận 1 Kiếm Của Tay Bạc. Sau 6 giao tranh người chơi, nhận 1 Giáp Đại Hãn.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_ShoppingSpree",
+      "name": "Tín Đồ Mua Sắm",
+      "tier": "B+",
+      "description": "Khi bạn thăng cấp, nhận số lượt đổi Cửa Hàng tương đương với cấp của bạn +1. Nhận 7 vàng.",
+      "tags": [
+        "economy",
+        "fast_level"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_SilverDestiny",
+      "name": "Vận Mệnh Bạc",
+      "tier": "A",
+      "description": "Nhận 1 Nâng Cấp Bạc và 2 vàng.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_SilverDestinyPlus",
+      "name": "Vận Mệnh Bạc+",
+      "tier": "A",
+      "description": "Nhận 1 Nâng Cấp Bạc và 4 vàng.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_SilverDestinyPlusPlus",
+      "name": "Vận Mệnh Bạc++",
+      "tier": "A",
+      "description": "Nhận 1 Nâng Cấp Bạc và 7 vàng.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_SilverSpoon",
+      "name": "Đặc Quyền Phú Gia",
+      "tier": "B+",
+      "description": "Nhận 10 XP.",
+      "tags": [
+        "fast_level"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_Slammin",
+      "name": "Hạ Đo Ván",
+      "tier": "B+",
+      "description": "Nhận 3 vàng. Sau mỗi giao tranh người chơi, nếu không có trang bị nào của bạn nằm ở hàng chờ (ngoài các trang bị tiêu thụ), nhận 2 XP.",
+      "tags": [
+        "economy",
+        "fast_level",
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_SlamminPlus",
+      "name": "Hạ Đo Ván+",
+      "tier": "B+",
+      "description": "Nhận ngay 4 vàng và 10 XP. Sau mỗi giao tranh người chơi, nếu không có trang bị nào của bạn nằm ở hàng chờ (ngoài các trang bị tiêu thụ), nhận 2 XP.",
+      "tags": [
+        "economy",
+        "fast_level",
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_SliceOfLife",
+      "name": "Chuyện Đời Thường",
+      "tier": "B",
+      "description": "Hai lần mỗi giai đoạn, nhận 1 tướng ngẫu nhiên. Giá của tướng tăng theo Giai Đoạn. Hiệu ứng này kết thúc sau khi nhận được 1 tướng 5 vàng.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_SlightlyMagicRoll",
+      "name": "Quay Trúng Thưởng",
+      "tier": "A+",
+      "description": "Đổ 1 con xúc xắc. Nhận thưởng dựa trên số xúc xắc đổ ra.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_SmallGrabBag",
+      "name": "Túi Đồ Cỡ Nhỏ",
+      "tier": "B+",
+      "description": "Nhận 2 trang bị thành phần ngẫu nhiên.",
+      "tags": [
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_SoloLeveling",
+      "name": "Tôi Thăng Cấp Một Mình",
+      "tier": "C",
+      "description": "Trong 5 giao tranh tiếp theo, bạn chỉ được triển khai 1 tướng, nhưng tướng đó sẽ được tăng mạnh chỉ số. Nhận 1 XP với mỗi mạng hạ gục tướng đó đạt được. Sau đó, nhận 2 trang bị thành phần.",
+      "tags": [
+        "fast_level",
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_SoloPlate",
+      "name": "Khiên Đơn Đấu",
+      "tier": "A+",
+      "description": "Nhận 1 Thú Tượng Thạch Giáp. Các đồng minh mang Thú Tượng Thạch Giáp nhận 17% Máu tối đa nếu họ đứng một mình một hàng khi bắt đầu giao tranh.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_SoulAwakening",
+      "name": "Thức Tỉnh Linh Hồn",
+      "tier": "B+",
+      "description": "Bắt đầu giao tranh: Đội của bạn nhận 1.5% Sức Mạnh Công Kích và Sức Mạnh Phép Thuật mỗi giây trong 10 giây. Khi đạt cộng dồn tối đa, gây thêm 10% sát thương chuẩn.",
+      "tags": [
+        "ad",
+        "ap",
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_SpeedyDoubleKill",
+      "name": "Song Sát Tốc Hành",
+      "tier": "B",
+      "description": "Nhận 1 Cuồng Đao Guinsoo. Sau khi 2 người chơi đã bị loại, nhận 40 vàng. Giải Vô Địch Định Mệnh, 2021",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_SpiritOfRedemption",
+      "name": "Linh Hồn Chuộc Tội",
+      "tier": "B+",
+      "description": "Nhận 1 Giáp Tâm Linh. Mỗi 5 giây, Giáp Tâm Linh hồi lại cho các đồng minh trong phạm vi 1 ô 8% Máu đã mất của họ.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_SpreadingRoots",
+      "name": "Cắm Rễ Phân Tán",
+      "tier": "S",
+      "description": "Nhận 1 Ấn ngẫu nhiên. Sau 3 giao tranh, nhận thêm 1 Ấn nữa.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_SpreadingRootsPlus",
+      "name": "Cắm Rễ Phân Tán+",
+      "tier": "S",
+      "description": "Nhận 2 Ấn ngẫu nhiên và 2 vàng.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_Staffsmith",
+      "name": "Thợ Rèn Gậy",
+      "tier": "B",
+      "description": "Nhận 1 trang bị hoàn chỉnh ngẫu nhiên được ghép từ Gậy Quá Khổ.",
+      "tags": [
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_StaffsmithII",
+      "name": "Thợ Rèn Gậy II",
+      "tier": "A",
+      "description": "Nhận 1 trang bị hoàn chỉnh ngẫu nhiên được ghép từ Gậy Quá Khổ ngay lập tức và sau 1 vòng đấu.",
+      "tags": [
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_StaroftheShow",
+      "name": "Ngôi Sao Tâm Điểm",
+      "tier": "A",
+      "description": "Nhận 1 tướng không phải Đỡ Đòn 1 vàng 2 sao và 1 Ấn của một trong các tộc/hệ của tướng đó. Tại Vòng 3-1, nhận thêm 6 bản sao của tướng đó.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_StatsOnStats",
+      "name": "Bội Thu Chỉ Số",
+      "tier": "A",
+      "description": "Ngay lập tức và sau mỗi 5 vòng, nhận 2 vật phẩm tiêu thụ tăng chỉ số.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_StatsOnStatsII",
+      "name": "Bội Thu Chỉ Số II",
+      "tier": "A",
+      "description": "Ngay lập tức và sau mỗi 5 vòng, nhận 3 vật phẩm tiêu thụ tăng chỉ số.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_StrangeDuet",
+      "name": "Song Ca Kỳ Lạ",
+      "tier": "B+",
+      "description": "Đồng minh bắt đầu giao tranh tách biệt theo cặp nhận 3% Chống Chịu và 5% Khuếch Đại Sát Thương.",
+      "tags": [
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_StrangeDuetII",
+      "name": "Song Ca Kỳ Lạ II",
+      "tier": "B+",
+      "description": "Đồng minh bắt đầu giao tranh tách biệt theo cặp nhận 5% Chống Chịu và 8% Khuếch Đại Sát Thương.",
+      "tags": [
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_StrangeDuetIII",
+      "name": "Song Ca Kỳ Lạ III",
+      "tier": "A",
+      "description": "Đồng minh bắt đầu giao tranh tách biệt theo cặp nhận 8% Chống Chịu và 14% Khuếch Đại Sát Thương.",
+      "tags": [
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_SubmittothePit",
+      "name": "Quy Phục Đấu Trường",
+      "tier": "A",
+      "description": "2 hàng đầu của bạn và đối thủ là Đấu Trường. Đồng minh nhận 3% Sức Mạnh Công Kích và Sức Mạnh Phép Thuật cho mỗi giây họ ở trong Đấu Trường.",
+      "tags": [
+        "ad",
+        "ap",
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_SweetTreats",
+      "name": "Món Quà Ngọt Ngào",
+      "tier": "B+",
+      "description": "Nhận 1 gói Trang Bị Tạo Tác. Đội của bạn nhận 16 Máu với mỗi trang bị đang mang trên tướng.",
+      "tags": [
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_Swiftstriker19_DeathByAThousandCuts",
+      "name": "Ngàn Nhát Cắt",
+      "tier": "A+",
+      "description": "Sau 250 và 1000 đòn đánh của tướng Tốc Kích, nhận 1 Gói Trang Bị Hoàn Chỉnh và 12 Vàng. Nhận 1 Ziggs và 1 Yunara.",
+      "tags": [
+        "economy",
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_SwordOverflow",
+      "name": "Đam Mê Kiếm",
+      "tier": "A+",
+      "description": "Nhận 4 Kiếm BF. Kiếm BF của bạn sẽ cho +4% Tốc Độ Đánh.",
+      "tags": [
+        "ad",
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_Swordsmith",
+      "name": "Thợ Rèn Kiếm",
+      "tier": "B+",
+      "description": "Nhận 1 trang bị hoàn chỉnh ngẫu nhiên được ghép từ Kiếm B.F.",
+      "tags": [
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_SwordsmithII",
+      "name": "Thợ Rèn Kiếm II",
+      "tier": "A",
+      "description": "Nhận 1 trang bị hoàn chỉnh ngẫu nhiên được ghép từ Kiếm B.F. ngay lập tức và sau 1 vòng đấu.",
+      "tags": [
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_TacticiansKitchen",
+      "name": "Linh Thú Vào Bếp",
+      "tier": "A",
+      "description": "Nhận 1 Ấn ngẫu nhiên. Sau 3 vòng đấu, nhận 1 Áo Choàng Chiến Thuật.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_TankApprentice",
+      "name": "Đỡ Đòn Tập Sự",
+      "tier": "B",
+      "description": "Nhận 1 Đai Khổng Lồ. Sau 3 giao tranh người chơi, nhận 1 Áo Choàng Bạc.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_TeamBuilding",
+      "name": "Xây Dựng Đội Hình",
+      "tier": "B",
+      "description": "Nhận 1 Máy Sao Chép Tướng Cỡ Nhỏ. Nhận thêm 1 Máy Sao Chép Tướng Cỡ Nhỏ nữa sau 5 vòng giao tranh người chơi. Trang bị này cho phép bạn sao chép 1 tướng 3 vàng trở xuống.",
+      "tags": [
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_TheDrop",
+      "name": "Cực Bốc",
+      "tier": "A",
+      "description": "Sau 12 giây giao tranh, đội của bạn hồi máu bằng 12% Máu tối đa và kẻ địch chịu sát thương chuẩn bằng 8% Máu tối đa.",
+      "tags": [
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_TheDropII",
+      "name": "Cực Bốc II",
+      "tier": "A+",
+      "description": "Sau 12 giây giao tranh, đội của bạn hồi máu bằng 16% Máu tối đa và kẻ địch chịu sát thương chuẩn bằng 12% Máu tối đa.",
+      "tags": [
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_TheGoldenDragon",
+      "name": "Kim Long",
+      "tier": "B",
+      "description": "Nhận 1 Giáp Đại Hãn. Tướng sở hữu Giáp Đại Hãn chiếm +1 vị trí trong đội hình nhưng nhận thêm 600 Máu và 15% Chống Chịu. Giáp Đại Hãn này mang lại vàng và tăng sức mạnh chiến đấu. Giải Vô Địch Thế Giới Rồng, 2022",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_TheTower",
+      "name": "Tòa Tháp",
+      "tier": "B",
+      "description": "Nhận 1 Hình Nhân khổng lồ. Cứ mỗi 4 giây, nó phóng điện vào 3 kẻ địch gần nhất, gây sát thương chuẩn tương đương 5% Máu tối đa.",
+      "tags": [
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_TheTraitTree",
+      "name": "Cây Tộc/Hệ",
+      "tier": "S",
+      "description": "Nhận 3 Ấn ngẫu nhiên và 2 vàng.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_TheTraitTreePlus",
+      "name": "Cây Tộc/Hệ+",
+      "tier": "S",
+      "description": "Nhận 3 Ấn ngẫu nhiên, 1 Búa Rèn và 4 vàng.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_ThreeFourTime",
+      "name": "Nhịp 3/4",
+      "tier": "B",
+      "description": "Nhận 3 vàng, 3 Máu Người Chơi, và 3 lượt đổi ngay bây giờ, cùng 1 tướng 3 vàng ngẫu nhiên trong 4 vòng đấu.",
+      "tags": [
+        "economy",
+        "health"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_ThreeStepsAhead",
+      "name": "Đi Trước 3 Bước",
+      "tier": "B+",
+      "description": "Trong 3 lần thua giao tranh với người chơi tiếp theo, nhận 1 tướng 5 vàng và 2 trang bị thành phần. Tactician's Crown Thần Không Gian, 2026",
+      "tags": [
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_TibbersICantSeeTheStage",
+      "name": "Tibbers! Tôi Không Thể Nhìn Thấy Sân Khấu",
+      "tier": "D",
+      "description": "Nhận 1 Annie và mở khóa Tibbers. Annie mạnh nhất của bạn trở thành một Thuật Sư Phép và sẽ nhảy lên Tibbers mạnh nhất của bạn khi bắt đầu giao tranh.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_TimeSkip",
+      "name": "Vượt Thời Gian",
+      "tier": "B+",
+      "description": "Vô hiệu hóa cửa hàng của bạn trong 3 vòng tiếp theo. Sau đó nhận 32 XP.",
+      "tags": [
+        "fast_level"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_TonsOfStatsI",
+      "name": "Cộng Mệt Nghỉ!",
+      "tier": "B+",
+      "description": "Đội của bạn nhận thêm 44 Máu, 4% Sức Mạnh Công Kích, 4% Sức Mạnh Phép Thuật, 4 Giáp, 4 Kháng Phép, 4% Tốc Độ Đánh và 4 Năng Lượng.",
+      "tags": [
+        "ad",
+        "ap",
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_TonsOfStatsII",
+      "name": "Cộng Mệt Nghỉ!",
+      "tier": "A",
+      "description": "Đội của bạn nhận thêm 88 Máu, 8% Sức Mạnh Công Kích, 8% Sức Mạnh Phép Thuật, 8 Giáp, 8 Kháng Phép, 8% Tốc Độ Đánh và 8 Năng Lượng.",
+      "tags": [
+        "ad",
+        "ap",
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_TradeSector",
+      "name": "Khu Giao Dịch",
+      "tier": "A",
+      "description": "Nhận 1 lượt đổi Cửa Hàng mỗi vòng đấu. Nhận 2 vàng.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_TradeSectorPlus",
+      "name": "Khu Giao Dịch+",
+      "tier": "A",
+      "description": "Nhận 1 lượt đổi Cửa Hàng mỗi vòng đấu. Nhận 8 vàng.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_TraitLadder",
+      "name": "Thứ Hạng Tộc Hệ",
+      "tier": "A+",
+      "description": "Nhận 1 ấn ngẫu nhiên. Sau khi triển khai 2 tộc/hệ không độc nhất trong giao tranh người chơi, nhận 1 phần thưởng. Sau đó tăng số tộc/hệ cần thiết và giá trị của phần thưởng.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_TrueDamage19_PainIntoPassion",
+      "name": "Đau Thương Hóa Đam Mê",
+      "tier": "B+",
+      "description": "Ở Mặt A, tướng True Damage nhận 1% Tốc Độ Đánh và 10 Máu cho mỗi 30 Hào Nhoáng thu thập được. Ở Mặt B, nhận 3 Vàng sau khi thua giao tranh. Nhận 1 Kennen, 1 Qiyana và 1 Senna.",
+      "tags": [
+        "economy",
+        "ad",
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_TrueDamagePrismaticTour",
+      "name": "True Damage Nhạc Hội Muôn Màu",
+      "tier": "D",
+      "description": "Nhận Nhiệm Vụ Kim Cương True Damage, 3 tướng True Damage, 3 trang bị thành phần và 2 vàng. Đạt đúng chuỗi thắng và thua với 5 tướng True Damage được kích hoạt!",
+      "tags": [
+        "economy",
+        "combat",
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_TwinGuardians",
+      "name": "Song Vệ",
+      "tier": "B",
+      "description": "Nếu bạn có đúng 2 đồng minh ở hàng đầu, tăng cho họ 100 Máu, 35 Giáp và 35 Kháng Phép.",
+      "tags": [
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_URF",
+      "name": "U.R.F",
+      "tier": "A",
+      "description": "Nhận 1 Xẻng Vàng. Xẻng Vàng và Chảo Vàng nhận thêm 20% Tốc Độ Đánh và 3 Hồi Năng Lượng.",
+      "tags": [
+        "ad",
+        "combat",
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_UpwardMobility",
+      "name": "Đẩy Nhanh Tiến Độ",
+      "tier": "A",
+      "description": "Giảm 1 vàng khi mua XP. Nhận 2 Máu và 2 lượt đổi Cửa Hàng mỗi khi bạn thăng cấp.",
+      "tags": [
+        "fast_level"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_UrfsGrabBag",
+      "name": "Túi Đồ Urf",
+      "tier": "B+",
+      "description": "Nhận 1 Xẻng Vàng, 3 trang bị thành phần ngẫu nhiên và 5 vàng.",
+      "tags": [
+        "economy",
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_Verticality1",
+      "name": "Chỉ Một Con Đường",
+      "tier": "B+",
+      "description": "Các Tướng nhận được 1% Sức Mạnh Công Kích, 1% Sức Mạnh Phép Thuật, 1.5 Giáp và 1.5 Kháng Phép cho mỗi đồng minh có cùng tộc/hệ với họ.",
+      "tags": [
+        "ad",
+        "ap",
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_VerticalityII",
+      "name": "Chỉ Một Con Đường II",
+      "tier": "B+",
+      "description": "Các Tướng nhận được 2% Sức Mạnh Công Kích, 2% Sức Mạnh Phép Thuật, 2 Giáp và 2 Kháng Phép cho mỗi đồng minh có cùng tộc/hệ với họ.",
+      "tags": [
+        "ad",
+        "ap",
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_VerticalityIII",
+      "name": "Chỉ Một Con Đường III",
+      "tier": "B+",
+      "description": "Các Tướng nhận được 3.5% Sức Mạnh Công Kích, 3.5% Sức Mạnh Phép Thuật, 3 Giáp và 3 Kháng Phép cho mỗi đồng minh có cùng tộc/hệ với họ.",
+      "tags": [
+        "ad",
+        "ap",
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_WandOverflow",
+      "name": "Đam Mê Gậy",
+      "tier": "A",
+      "description": "Nhận 4 Gậy Quá Khổ. Gậy Quá Khổ của bạn sẽ cho +5% Tốc Độ Đánh.",
+      "tags": [
+        "ad",
+        "combat"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_Warpath",
+      "name": "Đường Ra Trận",
+      "tier": "B+",
+      "description": "Nhận 1 tướng 2 vàng 2 sao. Sau khi gây 80 sát thương lên người chơi, nhận 1 rương chứa các trang bị và tướng bậc cao.",
+      "tags": [
+        "combat",
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_WeStickTogether",
+      "name": "Kề Vai Sát Cánh",
+      "tier": "B+",
+      "description": "Nhận 1 Ấn tộc/hệ ngẫu nhiên và một gói trang bị hoàn chỉnh. Các đồng minh mang tộc/hệ đó nhận 25% Tốc Độ Đánh. Tactician's Crown Bước Vào Arcane, 2025",
+      "tags": [
+        "ad",
+        "combat",
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_WorldTour",
+      "name": "World Tour",
+      "tier": "B+",
+      "description": "Sau mỗi 7 giao tranh người chơi, nhận 1 gói trang bị hoàn chỉnh.",
+      "tags": [
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_WorththeWait",
+      "name": "Chờ Đợi Xứng Đáng",
+      "tier": "B",
+      "description": "Nhận 1 tướng 1 vàng ngẫu nhiên. Nhận 1 bản sao nữa của tướng đó khi bắt đầu mỗi vòng đấu cho đến hết trận.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_WorththeWaitII",
+      "name": "Chờ Đợi Xứng Đáng II",
+      "tier": "A",
+      "description": "Nhận 2 bản sao của 1 tướng 2 vàng ngẫu nhiên. Nhận 1 bản sao nữa của tướng đó khi bắt đầu mỗi vòng đấu cho đến hết trận.",
+      "tags": [],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_WovenMagic",
+      "name": "Ma Thuật Đan Kết",
+      "tier": "B",
+      "description": "Nhận 1 trang bị thành phần ngẫu nhiên. Mỗi 2200 Năng Lượng tướng của bạn tiêu hao sẽ trao thêm 1 trang bị thành phần.",
+      "tags": [
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_YoungAndWildAndFree",
+      "name": "Trẻ, Khỏe & Tự Do",
+      "tier": "B+",
+      "description": "Bạn sẽ luôn được di chuyển tự do trong Vòng Đi Chợ. Nhận 5 vàng.",
+      "tags": [
+        "economy"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_ZZRotAugment",
+      "name": "Thông Đạo Zz'rot",
+      "tier": "B",
+      "description": "Nhận 1 Thông Đạo Zz'rot, một trang bị triệu hồi 1 Bọ Hư Không lớn.",
+      "tags": [
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "DA_ZekesHeraldAugment",
+      "name": "Tụ Bão Zeke",
+      "tier": "B",
+      "description": "Nhận 1 Tụ Bão Zeke, trang bị cho chủ sở hữu và các đồng minh trong phạm vi 2 ô cùng hàng 33% Tốc Độ Đánh.",
+      "tags": [
+        "ad",
+        "combat",
+        "items"
+      ],
+      "source": "TFT Flex · 19.1 · https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    }
+  ],
+  "comps": [
+    {
+      "id": "flex-ahri-bien-dao",
+      "name": "Ahri Biên Đạo",
+      "tier": "S",
+      "style": "fast_8",
+      "target_level": 8,
+      "carry": "DA_19_Ahri",
+      "units": [
+        "DA_Swain19",
+        "DA_Galio19",
+        "DA_KSante19",
+        "DA_Garen19",
+        "DA_Leona19",
+        "DA_Bard19",
+        "DA_Mel19",
+        "DA_19_Ahri"
+      ],
+      "items": [
+        "DA_SpearOfShojin",
+        "DA_JeweledGauntlet",
+        "DA_RabadonsDeathcap"
+      ],
+      "augment_tags": [
+        "ap",
+        "combat",
+        "fast_level"
+      ],
+      "notes": "Khung công khai từ TFT Flex. Hướng kinh tế được suy ra từ carry/cấp, không phải mô phỏng. Có trang bị đặc biệt trong bản nguồn: Ấn K/DA. MVP chưa xét điều kiện sở hữu các món này.",
+      "source": "https://tftflex.com/vi/meta/set-19/ahri-bien-dao"
+    },
+    {
+      "id": "flex-zeri-fast-9-exodia",
+      "name": "Exodia Zeri",
+      "tier": "S",
+      "style": "fast_9",
+      "target_level": 9,
+      "carry": "DA_Zeri19",
+      "units": [
+        "DA_Leona19",
+        "DA_Galio19",
+        "DA_Vi19",
+        "DA_Jax19",
+        "DA_Smeech19",
+        "DA_DrMundo19",
+        "DA_Nunu19",
+        "DA_Bard19",
+        "DA_Zeri19"
+      ],
+      "items": [
+        "DA_SpearOfShojin",
+        "DA_InfinityEdge",
+        "DA_StrikersFlail"
+      ],
+      "augment_tags": [
+        "ad",
+        "combat",
+        "fast_level"
+      ],
+      "notes": "Khung công khai từ TFT Flex. Hướng kinh tế được suy ra từ carry/cấp, không phải mô phỏng.",
+      "source": "https://tftflex.com/vi/meta/set-19/zeri-fast-9-exodia"
+    },
+    {
+      "id": "flex-hyperpop-reroll-20261124",
+      "name": "Hyperpop Reroll",
+      "tier": "A",
+      "style": "reroll",
+      "target_level": 7,
+      "carry": "DA_Ziggs19",
+      "units": [
+        "DA_Kobuko19",
+        "DA_Swain19",
+        "DA_Ziggs19",
+        "DA_Seraphine19_Indie",
+        "DA_Teemo19",
+        "DA_Lulu19",
+        "DA_Tristana19"
+      ],
+      "items": [
+        "DA_GuinsoosRageblade",
+        "DA_JeweledGauntlet",
+        "DA_StrikersFlail"
+      ],
+      "augment_tags": [
+        "ap",
+        "combat"
+      ],
+      "notes": "Khung công khai từ TFT Flex. Hướng kinh tế được suy ra từ carry/cấp, không phải mô phỏng.",
+      "source": "https://tftflex.com/vi/meta/set-19/hyperpop-reroll-20261124"
+    },
+    {
+      "id": "flex-viego-reroll-20261124",
+      "name": "Viego Reroll",
+      "tier": "A",
+      "style": "reroll",
+      "target_level": 7,
+      "carry": "DA_Viego19",
+      "units": [
+        "DA_Amumu19",
+        "DA_Viego19",
+        "DA_Briar19",
+        "DA_Yone19",
+        "DA_Kayn19",
+        "DA_Yasuo19",
+        "DA_Camille19"
+      ],
+      "items": [
+        "DA_InfinityEdge",
+        "DA_HandOfJustice",
+        "DA_EdgeOfNight"
+      ],
+      "augment_tags": [
+        "ad",
+        "combat"
+      ],
+      "notes": "Khung công khai từ TFT Flex. Hướng kinh tế được suy ra từ carry/cấp, không phải mô phỏng.",
+      "source": "https://tftflex.com/vi/meta/set-19/viego-reroll-20261124"
+    },
+    {
+      "id": "flex-graves-beach-pop-20261124",
+      "name": "Graves Bãi biển",
+      "tier": "A",
+      "style": "fast_8",
+      "target_level": 8,
+      "carry": "DA_Graves19",
+      "units": [
+        "DA_Zac19",
+        "DA_Renekton19",
+        "DA_Illaoi19",
+        "DA_Graves19",
+        "DA_Pyke19",
+        "DA_Taric19",
+        "DA_Taliyah19",
+        "DA_Yuumi19"
+      ],
+      "items": [
+        "DA_HandOfJustice",
+        "DA_SteraksGage",
+        "DA_Quicksilver"
+      ],
+      "augment_tags": [
+        "ad",
+        "combat",
+        "fast_level"
+      ],
+      "notes": "Khung công khai từ TFT Flex. Hướng kinh tế được suy ra từ carry/cấp, không phải mô phỏng. Có trang bị đặc biệt trong bản nguồn: Ấn Beach Pop. MVP chưa xét điều kiện sở hữu các món này.",
+      "source": "https://tftflex.com/vi/meta/set-19/graves-beach-pop-20261124"
+    },
+    {
+      "id": "flex-kayle-pentakill-20261124",
+      "name": "Pentakill",
+      "tier": "A",
+      "style": "fast_8",
+      "target_level": 8,
+      "carry": "DA_Kayle19",
+      "units": [
+        "DA_Yorick19",
+        "DA_Olaf19",
+        "DA_Locke19",
+        "DA_Mordekaiser19",
+        "DA_Swain19",
+        "DA_Nunu19",
+        "DA_Kayle19",
+        "DA_Karthus19"
+      ],
+      "items": [
+        "DA_GuinsoosRageblade",
+        "DA_JeweledGauntlet",
+        "DA_StrikersFlail"
+      ],
+      "augment_tags": [
+        "ap",
+        "combat",
+        "fast_level"
+      ],
+      "notes": "Khung công khai từ TFT Flex. Hướng kinh tế được suy ra từ carry/cấp, không phải mô phỏng. Có trang bị đặc biệt trong bản nguồn: Ấn Pentakill. MVP chưa xét điều kiện sở hữu các món này.",
+      "source": "https://tftflex.com/vi/meta/set-19/kayle-pentakill-20261124"
+    },
+    {
+      "id": "flex-bard-reroll-20261130",
+      "name": "Bard Reroll",
+      "tier": "A",
+      "style": "reroll",
+      "target_level": 7,
+      "carry": "DA_Bard19",
+      "units": [
+        "DA_Amumu19",
+        "DA_KSante19",
+        "DA_Galio19",
+        "DA_Swain19",
+        "DA_Jax19",
+        "DA_Bard19",
+        "DA_Mel19"
+      ],
+      "items": [
+        "DA_SpearOfShojin",
+        "DA_JeweledGauntlet",
+        "DA_StrikersFlail"
+      ],
+      "augment_tags": [
+        "ap",
+        "combat"
+      ],
+      "notes": "Khung công khai từ TFT Flex. Hướng kinh tế được suy ra từ carry/cấp, không phải mô phỏng.",
+      "source": "https://tftflex.com/vi/meta/set-19/bard-reroll-20261130"
+    },
+    {
+      "id": "flex-jinx-yuumi-jazz-20261129",
+      "name": "Jinx Yuumi Jazz",
+      "tier": "A",
+      "style": "fast_9",
+      "target_level": 9,
+      "carry": "DA_Jinx19",
+      "units": [
+        "DA_Shyvana19",
+        "DA_Annie19",
+        "DA_Smeech19",
+        "DA_Braum19",
+        "DA_Galio19",
+        "DA_Jinx19",
+        "DA_Yuumi19",
+        "DA_Mel19",
+        "DA_Lucian19"
+      ],
+      "items": [
+        "DA_InfinityEdge",
+        "DA_GuinsoosRageblade",
+        "DA_LastWhisper"
+      ],
+      "augment_tags": [
+        "ad",
+        "combat",
+        "fast_level"
+      ],
+      "notes": "Khung công khai từ TFT Flex. Hướng kinh tế được suy ra từ carry/cấp, không phải mô phỏng.",
+      "source": "https://tftflex.com/vi/meta/set-19/jinx-yuumi-jazz-20261129"
+    },
+    {
+      "id": "flex-vayne-rock-20261124",
+      "name": "Vayne Rock",
+      "tier": "A",
+      "style": "fast_9",
+      "target_level": 9,
+      "carry": "DA_Vayne19",
+      "units": [
+        "DA_Shyvana19",
+        "DA_Swain19",
+        "DA_Locke19",
+        "DA_Camille19",
+        "DA_Olaf19",
+        "DA_Pyke19",
+        "DA_Vayne19",
+        "DA_Varus19",
+        "DA_Samira19"
+      ],
+      "items": [
+        "DA_GuinsoosRageblade",
+        "DA_LastWhisper",
+        "DA_InfinityEdge"
+      ],
+      "augment_tags": [
+        "ad",
+        "combat",
+        "fast_level"
+      ],
+      "notes": "Khung công khai từ TFT Flex. Hướng kinh tế được suy ra từ carry/cấp, không phải mô phỏng. Có trang bị đặc biệt trong bản nguồn: Ấn Rock, Gậy Quá Khổ. MVP chưa xét điều kiện sở hữu các món này.",
+      "source": "https://tftflex.com/vi/meta/set-19/vayne-rock-20261124"
+    },
+    {
+      "id": "flex-mel-aurora-20261127",
+      "name": "Locke Aurora",
+      "tier": "A",
+      "style": "fast_8",
+      "target_level": 8,
+      "carry": "DA_Locke19",
+      "units": [
+        "DA_Alistar19",
+        "DA_Locke19",
+        "DA_Galio19",
+        "DA_Swain19",
+        "DA_Pyke19",
+        "DA_Aurora19",
+        "DA_Mel19",
+        "DA_Bard19"
+      ],
+      "items": [
+        "DA_JeweledGauntlet",
+        "DA_HandOfJustice",
+        "DA_EdgeOfNight"
+      ],
+      "augment_tags": [
+        "ap",
+        "combat",
+        "fast_level"
+      ],
+      "notes": "Khung công khai từ TFT Flex. Hướng kinh tế được suy ra từ carry/cấp, không phải mô phỏng.",
+      "source": "https://tftflex.com/vi/meta/set-19/mel-aurora-20261127"
+    }
+  ]
+}

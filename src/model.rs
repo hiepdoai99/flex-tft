@@ -33,6 +33,8 @@ pub struct Champion {
     pub cost: u8,
     pub role: Role,
     pub traits: Vec<String>,
+    #[serde(default)]
+    pub unlock_condition: Option<String>,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -241,6 +243,54 @@ impl GameState {
             "magic_wand".into(),
             "rich_get_richer".into(),
         ];
+        state
+    }
+
+    pub fn example(data: &Dataset) -> Self {
+        if data.demo {
+            return Self::demo(data);
+        }
+        let mut state = Self::empty(data);
+        let comp = &data.comps[0];
+        state.stage = 3;
+        state.round = 2;
+        state.level = 6;
+        state.hp = 72;
+        state.gold = 42;
+        state.board = comp.units.iter().take(6).map(|id| Unit::new(id)).collect();
+        if let Some(first) = state.board.first_mut() {
+            first.stars = 2;
+        }
+        state.bench = comp
+            .units
+            .iter()
+            .skip(6)
+            .take(2)
+            .map(|id| Unit::new(id))
+            .collect();
+        state.shop = data
+            .champions
+            .iter()
+            .filter(|c| {
+                c.unlock_condition.is_none()
+                    && c.cost <= 4
+                    && !state.board.iter().chain(&state.bench).any(|u| u.id == c.id)
+            })
+            .take(5)
+            .map(|c| Unit::new(&c.id))
+            .collect();
+        for id in comp.items.iter().take(3) {
+            state
+                .components
+                .extend_from_slice(&data.item(id).components);
+        }
+        state.offered_augments = data
+            .augments
+            .iter()
+            .filter(|a| a.tier == "S" || a.tier == "A+")
+            .take(3)
+            .map(|a| a.id.clone())
+            .collect();
         state
     }
 }

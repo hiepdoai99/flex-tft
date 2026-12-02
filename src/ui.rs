@@ -1,5 +1,5 @@
+use crate::{data, engine, model::*, storage};
 use eframe::egui::{self, Color32, RichText};
-use flex_tft::{data, engine, model::*, storage};
 use std::path::Path;
 
 const ACCENT: Color32 = Color32::from_rgb(79, 224, 189);
@@ -25,12 +25,17 @@ pub struct FlexApp {
     state_path: String,
     message: String,
     error: bool,
+    online: crate::online::OnlineUpdate,
+    pending_data: Option<Dataset>,
+    next_refresh_at: f64,
+    augment_search: String,
 }
 
 impl FlexApp {
     pub fn new(cc: &eframe::CreationContext<'_>) -> Self {
         let ctx = &cc.egui_ctx;
-        flex_tft::desktop::configure_fonts(ctx);
+        ctx.set_theme(egui::Theme::Dark);
+        crate::desktop::configure_fonts(ctx);
         let mut style = (*ctx.style()).clone();
         style.visuals = egui::Visuals::dark();
         style.visuals.panel_fill = Color32::from_rgb(15, 22, 35);
@@ -53,7 +58,12 @@ impl FlexApp {
             .text_styles
             .insert(egui::TextStyle::Heading, egui::FontId::proportional(23.0));
         ctx.set_style(style);
-        let data = data::demo_dataset();
+        #[cfg(not(target_arch = "wasm32"))]
+        let data = data::preferred_dataset(storage::load_dataset_cache());
+        #[cfg(target_arch = "wasm32")]
+        let data = storage::saved_dataset()
+            .filter(|d| !d.demo)
+            .unwrap_or_else(|| data::preferred_dataset(storage::load_dataset_cache()));
         let state_path = storage::default_directory()
             .join("session.json")
             .to_string_lossy()
@@ -69,10 +79,16 @@ impl FlexApp {
             state_path,
             message: "Thêm tướng, đồ và tình trạng trận để bắt đầu. Có thể mở ví dụ để thử.".into(),
             error: false,
+            online: Default::default(),
+            pending_data: None,
+            next_refresh_at: 0.0,
+            augment_search: String::new(),
         };
+        #[cfg(not(target_arch = "wasm32"))]
         if std::env::args().any(|arg| arg == "--demo") {
-            app.state = GameState::demo(&app.data);
-            app.message = "Đang xem tình huống mẫu Set 13; không phản ánh meta hiện tại.".into();
+            app.state = GameState::example(&app.data);
+            app.message =
+                "Đang xem bàn ví dụ với dữ liệu hiện có; không phải trạng thái trận thật.".into();
         } else if Path::new(&app.state_path).exists() {
             match storage::load_state(Path::new(&app.state_path), &app.data) {
                 Ok(s) => {
@@ -82,12 +98,75 @@ impl FlexApp {
                 Err(e) => app.notify(format!("Không tự khôi phục: {e}"), true),
             }
         }
+        #[cfg(target_arch = "wasm32")]
+        {
+            if storage::has_saved_state(Path::new(&app.state_path)) {
+                match storage::load_state(Path::new(&app.state_path), &app.data) {
+                    Ok(s) => {
+                        app.state = s;
+                        app.message = "Đã khôi phục bản lưu trong trình duyệt này.".into();
+                    }
+                    Err(e) => app.notify(e, true),
+                }
+            } else {
+                app.state = GameState::example(&app.data);
+                app.message =
+                    "Bản thử trình duyệt · Đang mở tình huống mẫu. Bấm Trận mới để tự nhập.".into();
+            }
+        }
         app
     }
 
     fn notify(&mut self, text: String, error: bool) {
         self.message = text;
         self.error = error;
+    }
+
+    fn poll_online(&mut self, ctx: &egui::Context) {
+        let time = ctx.input(|i| i.time);
+        if time >= self.next_refresh_at && !self.online.busy {
+            self.refresh_online(ctx);
+        }
+        if let Some(result) = self.online.take() {
+            match result {
+                Ok(payload) => {
+                    let data = payload.data;
+                    if data::is_older(&data, &self.data) {
+                        self.online.status = "Máy chủ đang trả bản cũ hơn dữ liệu hiện có; giữ nguyên bản mới hơn trên máy.".into();
+                        return;
+                    }
+                    self.online.status = format!(
+                        "{} · {} · {}",
+                        data.patch, data.updated_at, payload.source_status
+                    );
+                    if let Err(e) = storage::cache_dataset(&data) {
+                        self.online
+                            .status
+                            .push_str(&format!(" · Chưa lưu được cache: {e}"));
+                    }
+                    if data::validate_state(&self.state, &data).is_ok() {
+                        self.data = data;
+                        self.pending_data = None;
+                        self.history
+                            .retain(|s| data::validate_state(s, &self.data).is_ok());
+                    } else {
+                        self.pending_data = Some(data);
+                        self.online.status.push_str(" · Có bản khác patch/ID; vào tab Dữ liệu để nạp, bàn hiện tại được giữ nguyên.");
+                    }
+                }
+                Err(e) => {
+                    self.online.status =
+                        format!("{e} Tiếp tục dùng dữ liệu {} đã có.", self.data.patch);
+                }
+            }
+        }
+        ctx.request_repaint_after(std::time::Duration::from_secs(30));
+    }
+
+    fn refresh_online(&mut self, ctx: &egui::Context) {
+        self.next_refresh_at = ctx.input(|i| i.time) + 3600.0;
+        let context = ctx.clone();
+        self.online.start(move || context.request_repaint());
     }
 
     fn checkpoint(&mut self) {
@@ -111,7 +190,7 @@ impl FlexApp {
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                     if ui.button("Lưu trận").clicked() {
                         match storage::save_state(Path::new(&self.state_path), &self.state, &self.data) {
-                            Ok(()) => self.notify(format!("Đã lưu: {}", self.state_path), false),
+                            Ok(()) => self.notify(if cfg!(target_arch = "wasm32") { "Đã lưu trong trình duyệt này. Không đồng bộ qua máy khác.".into() } else { format!("Đã lưu: {}", self.state_path) }, false),
                             Err(e) => self.notify(e, true),
                         }
                     }
@@ -120,9 +199,9 @@ impl FlexApp {
                         self.notify("Đã hoàn tác thay đổi gần nhất.".into(), false);
                     }
                     if ui.button("Mở ví dụ").clicked() {
-                        self.data = data::demo_dataset();
-                        self.state = GameState::demo(&self.data); self.history.clear();
-                        self.notify("Đang xem tình huống mẫu Set 13. Dữ liệu này không phản ánh meta hiện tại.".into(), false);
+                        self.checkpoint();
+                        self.state = GameState::example(&self.data);
+                        self.notify("Đang xem bàn ví dụ với dữ liệu hiện có; không phải trạng thái trận thật.".into(), false);
                     }
                     if ui.button("Trận mới").clicked() {
                         self.checkpoint(); self.state = GameState::empty(&self.data);
@@ -135,7 +214,7 @@ impl FlexApp {
         egui::TopBottomPanel::bottom("footer").show(ctx, |ui| {
             ui.add_space(5.0);
             ui.label(RichText::new(&self.message).color(if self.error { Color32::LIGHT_RED } else { ACCENT }));
-            ui.label(RichText::new(if self.data.demo { "DỮ LIỆU MẪU · Tier và điểm minh họa · Nhập thủ công · Không dự báo giao tranh" } else { "Dữ liệu nhập từ JSON · Điểm heuristic, không phải xác suất thắng · Nhập thủ công" }).small().color(MUTED));
+            ui.label(RichText::new(if self.data.demo { "DỮ LIỆU MẪU · Tier và điểm minh họa · Nhập thủ công · Không dự báo giao tranh" } else { "Dữ liệu có nguồn theo patch · Điểm phù hợp không phải xác suất thắng · Nhập thủ công" }).small().color(MUTED));
             ui.add_space(5.0);
         });
     }
@@ -189,7 +268,7 @@ impl FlexApp {
                 champions.sort_by(|a,b| a.cost.cmp(&b.cost).then(a.name.cmp(&b.name)));
                 for c in champions {
                     let label = format!("+  {}  ·  {} G", c.name, c.cost);
-                    if ui.add_sized([ui.available_width(), 31.0], egui::Button::new(RichText::new(label).color(cost_color(c.cost))).fill(CARD)).clicked() {
+                    if ui.add_sized([ui.available_width(), 31.0], egui::Button::new(RichText::new(label).color(cost_color(c.cost))).fill(CARD)).on_hover_text(c.unlock_condition.as_deref().unwrap_or("Thêm tướng vào trạng thái nhập tay")).clicked() {
                         let allowed = match self.destination { Destination::Board => self.state.board.len() < self.state.level as usize, Destination::Bench => self.state.bench.len() < 9, Destination::Shop => self.state.shop.len() < 5 };
                         if allowed {
                             self.checkpoint();
@@ -592,29 +671,55 @@ impl FlexApp {
                 .color(GOLD),
             );
         }
-        let augments = self.data.augments.clone();
-        for a in &augments {
-            let mut selected = self.state.offered_augments.contains(&a.id);
-            let disabled = self.state.selected_augments.contains(&a.id);
-            if ui
-                .add_enabled(
-                    !disabled,
-                    egui::Checkbox::new(&mut selected, format!("{} · {}", a.tier, a.name)),
-                )
-                .changed()
-            {
-                if selected && self.state.offered_augments.len() >= 3 {
-                    self.notify("Chỉ so sánh tối đa 3 lõi cùng lúc.".into(), true);
-                } else {
-                    self.checkpoint();
-                    if selected {
-                        self.state.offered_augments.push(a.id.clone());
-                    } else {
-                        self.state.offered_augments.retain(|id| id != &a.id);
+        ui.add(
+            egui::TextEdit::singleline(&mut self.augment_search)
+                .hint_text("Tìm lõi theo tên hoặc ID...")
+                .desired_width(f32::INFINITY),
+        );
+        ui.label(
+            RichText::new(
+                "Tier giữ nguyên từ nguồn. Nhóm kinh tế/chiến đấu được phân loại từ mô tả.",
+            )
+            .small()
+            .color(MUTED),
+        );
+        let query = self.augment_search.to_lowercase();
+        let augments: Vec<_> = self
+            .data
+            .augments
+            .iter()
+            .filter(|a| {
+                a.name.to_lowercase().contains(&query) || a.id.to_lowercase().contains(&query)
+            })
+            .cloned()
+            .collect();
+        egui::ScrollArea::vertical()
+            .id_salt("augment_catalog")
+            .max_height(240.0)
+            .show(ui, |ui| {
+                for a in &augments {
+                    let mut selected = self.state.offered_augments.contains(&a.id);
+                    let disabled = self.state.selected_augments.contains(&a.id);
+                    if ui
+                        .add_enabled(
+                            !disabled,
+                            egui::Checkbox::new(&mut selected, format!("{} · {}", a.tier, a.name)),
+                        )
+                        .changed()
+                    {
+                        if selected && self.state.offered_augments.len() >= 3 {
+                            self.notify("Chỉ so sánh tối đa 3 lõi cùng lúc.".into(), true);
+                        } else {
+                            self.checkpoint();
+                            if selected {
+                                self.state.offered_augments.push(a.id.clone());
+                            } else {
+                                self.state.offered_augments.retain(|id| id != &a.id);
+                            }
+                        }
                     }
                 }
-            }
-        }
+            });
         ui.separator();
         let ranked = engine::rank_augments(&self.state, &self.data);
         if ranked.is_empty() {
@@ -669,10 +774,38 @@ impl FlexApp {
 
     fn data_settings(&mut self, ui: &mut egui::Ui) {
         ui.heading("Dữ liệu & bản lưu");
+        ui.label(&self.online.status);
+        if ui
+            .add_enabled(!self.online.busy, egui::Button::new("Cập nhật online ngay"))
+            .clicked()
+        {
+            self.refresh_online(&ui.ctx().clone());
+        }
+        ui.label(RichText::new("Tự kiểm tra khi mở app và mỗi giờ. Máy chủ cache nguồn tối đa 30 phút; mất mạng giữ bản gần nhất.").small().color(MUTED));
+        if let Some(data) = &self.pending_data {
+            ui.label(
+                RichText::new(format!(
+                    "Có {} · {}. Nạp sẽ tạo bàn trống; hãy lưu trận hiện tại trước nếu cần.",
+                    data.set, data.patch
+                ))
+                .color(GOLD),
+            );
+            if ui.button("Nạp bản mới và tạo bàn trống").clicked() {
+                let data = self.pending_data.take().unwrap();
+                self.state = GameState::empty(&data);
+                self.data = data;
+                self.history.clear();
+                self.notify(
+                    "Đã nạp phiên bản mới, tạo bàn trống để tránh trộn patch.".into(),
+                    false,
+                );
+            }
+        }
+        ui.separator();
         card(ui, |ui| {
             ui.label(RichText::new(&self.data.set).strong().color(ACCENT));
             ui.label(format!(
-                "Patch: {} · Ngày biên soạn: {}",
+                "Patch: {} · Lần lấy dữ liệu (UTC): {}",
                 self.data.patch, self.data.updated_at
             ));
             ui.label(&self.data.notes);
@@ -680,13 +813,28 @@ impl FlexApp {
         ui.add_space(8.0);
         ui.label(RichText::new("Nạp bộ dữ liệu JSON").strong());
         ui.label("Dùng data/demo.json làm mẫu schema. Nạp bộ dữ liệu mới sẽ tạo bàn trống để tránh trộn set/patch.");
+        #[cfg(not(target_arch = "wasm32"))]
         ui.add(
             egui::TextEdit::singleline(&mut self.dataset_path)
                 .hint_text("C:\\TFT\\patch.json")
                 .desired_width(f32::INFINITY),
         );
+        #[cfg(target_arch = "wasm32")]
+        {
+            ui.label("Dán nội dung file JSON vào ô bên dưới:");
+            ui.add(
+                egui::TextEdit::multiline(&mut self.dataset_path)
+                    .hint_text("{ \"schema_version\": 1, ... }")
+                    .desired_rows(6)
+                    .desired_width(f32::INFINITY),
+            );
+        }
         if ui.button("Kiểm tra & nạp dữ liệu").clicked() {
-            match storage::load_dataset(Path::new(self.dataset_path.trim())) {
+            #[cfg(not(target_arch = "wasm32"))]
+            let imported = storage::load_dataset(Path::new(self.dataset_path.trim()));
+            #[cfg(target_arch = "wasm32")]
+            let imported = storage::parse_dataset(&self.dataset_path);
+            match imported {
                 Ok(d) => {
                     self.state = GameState::empty(&d);
                     self.data = d;
@@ -701,8 +849,12 @@ impl FlexApp {
             }
         }
         ui.separator();
+        #[cfg(not(target_arch = "wasm32"))]
         ui.label(RichText::new("Đường dẫn bản lưu trận").strong());
+        #[cfg(not(target_arch = "wasm32"))]
         ui.add(egui::TextEdit::singleline(&mut self.state_path).desired_width(f32::INFINITY));
+        #[cfg(target_arch = "wasm32")]
+        ui.label("Bản lưu được giữ trong trình duyệt hiện tại. Bấm Lưu trận để lưu cả bàn và bộ dữ liệu đang dùng.");
         if ui.button("Mở bản lưu").clicked() {
             match storage::load_state(Path::new(self.state_path.trim()), &self.data) {
                 Ok(state) => {
@@ -713,6 +865,7 @@ impl FlexApp {
                 Err(e) => self.notify(e, true),
             }
         }
+        #[cfg(not(target_arch = "wasm32"))]
         ui.label(RichText::new("Chỉ lưu khi bấm Lưu trận. Dữ liệu JSON tùy chỉnh cần được nạp lại trước khi mở trận cùng set/patch.").small().color(MUTED));
         ui.separator();
         ui.heading("Nguồn tham khảo");
@@ -721,7 +874,7 @@ impl FlexApp {
             ui.label(RichText::new(&source.status).small().color(MUTED));
         }
         ui.separator();
-        ui.label("Bản MVP chưa tự tải meta, nhận diện màn hình hoặc điều khiển game. Không có win rate hay dữ liệu thống kê được bịa từ các nguồn trên.");
+        ui.label("App tự tải metadata và đánh giá nguồn theo patch. Bản hiện tại vẫn nhập trận thủ công; chưa nhận diện màn hình, mô phỏng giao tranh hoặc điều khiển game.");
         ui.hyperlink_to(
             "Chính sách ứng dụng TFT của Riot",
             "https://developer.riotgames.com/docs/tft#game-policy",
@@ -731,6 +884,7 @@ impl FlexApp {
 
 impl eframe::App for FlexApp {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
+        self.poll_online(ctx);
         self.header(ctx);
         self.sidebar(ctx);
         self.advice_panel(ctx);
