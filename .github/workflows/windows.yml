@@ -1,0 +1,38 @@
+name: Windows desktop
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+      - name: Format
+        run: cargo fmt --all -- --check
+      - name: Test
+        run: cargo test --locked
+      - name: Build desktop
+        run: cargo build --release --locked
+      - name: Package portable app
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path package/FlexTFT -Force
+          Copy-Item target/release/flex-tft.exe package/FlexTFT/
+          Copy-Item README.md package/FlexTFT/
+          Copy-Item LICENSE package/FlexTFT/
+          Copy-Item assets/DejaVuSans-LICENSE.txt package/FlexTFT/
+          Copy-Item -Recurse data package/FlexTFT/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FlexTFT-Windows-x64
+          path: package/FlexTFT/
+          if-no-files-found: error

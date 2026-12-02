@@ -1,0 +1,933 @@
+{
+  "schema_version": 1,
+  "set": "Set 13 · dữ liệu luyện tập",
+  "patch": "DEMO-13",
+  "updated_at": "2026-12-02",
+  "demo": true,
+  "notes": "Bộ dữ liệu minh họa được biên soạn để kiểm thử ứng dụng, dùng một phần tướng Set 13. Tier và điểm là heuristic minh họa, không phải thống kê hoặc meta hiện tại. Các website chỉ là nguồn tham khảo; chưa có kết nối API hoặc đồng bộ tự động.",
+  "sources": [
+    {
+      "name": "TFT Flex",
+      "url": "https://tftflex.com/vi",
+      "status": "Tham khảo · chưa đồng bộ"
+    },
+    {
+      "name": "LoLCHESS",
+      "url": "https://lolchess.gg/?hl=en-us",
+      "status": "Tham khảo · chưa đồng bộ"
+    },
+    {
+      "name": "TFT Flow",
+      "url": "https://tftflow.com/",
+      "status": "Tham khảo · chưa đồng bộ"
+    },
+    {
+      "name": "MetaTFT",
+      "url": "https://www.metatft.com/",
+      "status": "Tham khảo · chưa đồng bộ"
+    },
+    {
+      "name": "Blitz",
+      "url": "https://blitz.gg/tft/comps",
+      "status": "Tham khảo · chưa đồng bộ"
+    },
+    {
+      "name": "TFT Academy",
+      "url": "https://tftacademy.com/tierlist/comps",
+      "status": "Tham khảo · chưa đồng bộ"
+    }
+  ],
+  "champions": [
+    {
+      "id": "amumu",
+      "name": "Amumu",
+      "cost": 1,
+      "role": "tank",
+      "traits": [
+        "automata",
+        "watcher"
+      ]
+    },
+    {
+      "id": "blitzcrank",
+      "name": "Blitzcrank",
+      "cost": 3,
+      "role": "tank",
+      "traits": [
+        "automata",
+        "dominator"
+      ]
+    },
+    {
+      "id": "nocturne",
+      "name": "Nocturne",
+      "cost": 2,
+      "role": "ad",
+      "traits": [
+        "automata",
+        "quickstriker"
+      ]
+    },
+    {
+      "id": "kogmaw",
+      "name": "Kog’Maw",
+      "cost": 3,
+      "role": "ap",
+      "traits": [
+        "automata",
+        "sniper"
+      ]
+    },
+    {
+      "id": "malzahar",
+      "name": "Malzahar",
+      "cost": 5,
+      "role": "ap",
+      "traits": [
+        "automata",
+        "visionary"
+      ]
+    },
+    {
+      "id": "darius",
+      "name": "Darius",
+      "cost": 1,
+      "role": "tank",
+      "traits": [
+        "conqueror",
+        "watcher"
+      ]
+    },
+    {
+      "id": "draven",
+      "name": "Draven",
+      "cost": 1,
+      "role": "ad",
+      "traits": [
+        "conqueror",
+        "pit_fighter"
+      ]
+    },
+    {
+      "id": "rell",
+      "name": "Rell",
+      "cost": 2,
+      "role": "tank",
+      "traits": [
+        "conqueror",
+        "sentinel",
+        "visionary"
+      ]
+    },
+    {
+      "id": "swain",
+      "name": "Swain",
+      "cost": 3,
+      "role": "tank",
+      "traits": [
+        "conqueror",
+        "form_swapper",
+        "sorcerer"
+      ]
+    },
+    {
+      "id": "ambessa",
+      "name": "Ambessa",
+      "cost": 4,
+      "role": "ad",
+      "traits": [
+        "conqueror",
+        "emissary",
+        "quickstriker"
+      ]
+    },
+    {
+      "id": "mordekaiser",
+      "name": "Mordekaiser",
+      "cost": 5,
+      "role": "ap",
+      "traits": [
+        "conqueror",
+        "dominator"
+      ]
+    },
+    {
+      "id": "vander",
+      "name": "Vander",
+      "cost": 2,
+      "role": "tank",
+      "traits": [
+        "family",
+        "watcher"
+      ]
+    },
+    {
+      "id": "scar",
+      "name": "Scar",
+      "cost": 3,
+      "role": "tank",
+      "traits": [
+        "firelight",
+        "watcher"
+      ]
+    },
+    {
+      "id": "zeri",
+      "name": "Zeri",
+      "cost": 2,
+      "role": "ad",
+      "traits": [
+        "firelight",
+        "sniper"
+      ]
+    },
+    {
+      "id": "garen",
+      "name": "Garen",
+      "cost": 4,
+      "role": "tank",
+      "traits": [
+        "emissary",
+        "watcher"
+      ]
+    },
+    {
+      "id": "illaoi",
+      "name": "Illaoi",
+      "cost": 4,
+      "role": "tank",
+      "traits": [
+        "rebel",
+        "sentinel"
+      ]
+    },
+    {
+      "id": "zoe",
+      "name": "Zoe",
+      "cost": 4,
+      "role": "ap",
+      "traits": [
+        "rebel",
+        "sorcerer"
+      ]
+    },
+    {
+      "id": "vex",
+      "name": "Vex",
+      "cost": 1,
+      "role": "ap",
+      "traits": [
+        "rebel",
+        "visionary"
+      ]
+    },
+    {
+      "id": "akali",
+      "name": "Akali",
+      "cost": 2,
+      "role": "ad",
+      "traits": [
+        "rebel",
+        "quickstriker"
+      ]
+    },
+    {
+      "id": "sett",
+      "name": "Sett",
+      "cost": 2,
+      "role": "tank",
+      "traits": [
+        "rebel",
+        "bruiser"
+      ]
+    },
+    {
+      "id": "ezreal",
+      "name": "Ezreal",
+      "cost": 3,
+      "role": "ad",
+      "traits": [
+        "rebel",
+        "artillerist",
+        "academy"
+      ]
+    },
+    {
+      "id": "jinx",
+      "name": "Jinx",
+      "cost": 5,
+      "role": "ad",
+      "traits": [
+        "rebel",
+        "ambusher"
+      ]
+    },
+    {
+      "id": "heimerdinger",
+      "name": "Heimerdinger",
+      "cost": 4,
+      "role": "ap",
+      "traits": [
+        "academy",
+        "visionary"
+      ]
+    },
+    {
+      "id": "leona",
+      "name": "Leona",
+      "cost": 2,
+      "role": "tank",
+      "traits": [
+        "academy",
+        "sentinel"
+      ]
+    },
+    {
+      "id": "jayce",
+      "name": "Jayce",
+      "cost": 5,
+      "role": "ad",
+      "traits": [
+        "academy",
+        "form_swapper"
+      ]
+    },
+    {
+      "id": "corki",
+      "name": "Corki",
+      "cost": 4,
+      "role": "ad",
+      "traits": [
+        "scrap",
+        "artillerist"
+      ]
+    },
+    {
+      "id": "rumble",
+      "name": "Rumble",
+      "cost": 5,
+      "role": "tank",
+      "traits": [
+        "scrap",
+        "sentinel"
+      ]
+    },
+    {
+      "id": "gangplank",
+      "name": "Gangplank",
+      "cost": 3,
+      "role": "ad",
+      "traits": [
+        "scrap",
+        "pit_fighter",
+        "form_swapper"
+      ]
+    },
+    {
+      "id": "trundle",
+      "name": "Trundle",
+      "cost": 1,
+      "role": "tank",
+      "traits": [
+        "scrap",
+        "bruiser"
+      ]
+    },
+    {
+      "id": "tristana",
+      "name": "Tristana",
+      "cost": 2,
+      "role": "ad",
+      "traits": [
+        "emissary",
+        "artillerist"
+      ]
+    },
+    {
+      "id": "cassiopeia",
+      "name": "Cassiopeia",
+      "cost": 3,
+      "role": "ap",
+      "traits": [
+        "black_rose",
+        "dominator"
+      ]
+    },
+    {
+      "id": "nunu",
+      "name": "Nunu",
+      "cost": 3,
+      "role": "tank",
+      "traits": [
+        "experiment",
+        "bruiser",
+        "visionary"
+      ]
+    },
+    {
+      "id": "renata",
+      "name": "Renata Glasc",
+      "cost": 2,
+      "role": "ap",
+      "traits": [
+        "chem_baron",
+        "visionary"
+      ]
+    },
+    {
+      "id": "lux",
+      "name": "Lux",
+      "cost": 1,
+      "role": "ap",
+      "traits": [
+        "academy",
+        "sorcerer"
+      ]
+    }
+  ],
+  "traits": [
+    {
+      "id": "automata",
+      "name": "Cỗ Máy Tự Động",
+      "breakpoints": [
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "id": "watcher",
+      "name": "Giám Sát",
+      "breakpoints": [
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "id": "dominator",
+      "name": "Thống Trị",
+      "breakpoints": [
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "id": "quickstriker",
+      "name": "Cực Tốc",
+      "breakpoints": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "sniper",
+      "name": "Bắn Tỉa",
+      "breakpoints": [
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "id": "visionary",
+      "name": "Tiên Tri",
+      "breakpoints": [
+        2,
+        4,
+        6,
+        8
+      ]
+    },
+    {
+      "id": "conqueror",
+      "name": "Chinh Phục",
+      "breakpoints": [
+        2,
+        4,
+        6,
+        9
+      ]
+    },
+    {
+      "id": "pit_fighter",
+      "name": "Võ Sĩ Lồng Sắt",
+      "breakpoints": [
+        2,
+        4,
+        6,
+        8
+      ]
+    },
+    {
+      "id": "sentinel",
+      "name": "Vệ Binh",
+      "breakpoints": [
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "id": "form_swapper",
+      "name": "Song Hình",
+      "breakpoints": [
+        2,
+        4
+      ]
+    },
+    {
+      "id": "sorcerer",
+      "name": "Phù Thủy",
+      "breakpoints": [
+        2,
+        4,
+        6,
+        8
+      ]
+    },
+    {
+      "id": "family",
+      "name": "Gia Đình",
+      "breakpoints": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "firelight",
+      "name": "Ánh Lửa",
+      "breakpoints": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "emissary",
+      "name": "Sứ Giả",
+      "breakpoints": [
+        1,
+        4
+      ]
+    },
+    {
+      "id": "rebel",
+      "name": "Nổi Loạn",
+      "breakpoints": [
+        3,
+        5,
+        7,
+        10
+      ]
+    },
+    {
+      "id": "bruiser",
+      "name": "Đấu Sĩ",
+      "breakpoints": [
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "id": "artillerist",
+      "name": "Pháo Binh",
+      "breakpoints": [
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "id": "academy",
+      "name": "Học Viện",
+      "breakpoints": [
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": "ambusher",
+      "name": "Phục Kích",
+      "breakpoints": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "scrap",
+      "name": "Tái Chế",
+      "breakpoints": [
+        2,
+        4,
+        6,
+        9
+      ]
+    },
+    {
+      "id": "black_rose",
+      "name": "Hoa Hồng Đen",
+      "breakpoints": [
+        3,
+        4,
+        5,
+        7
+      ]
+    },
+    {
+      "id": "experiment",
+      "name": "Thí Nghiệm",
+      "breakpoints": [
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "id": "chem_baron",
+      "name": "Hóa Chủ",
+      "breakpoints": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "rageblade",
+      "name": "Cuồng Đao Guinsoo",
+      "components": [
+        "bow",
+        "rod"
+      ]
+    },
+    {
+      "id": "shojin",
+      "name": "Ngọn Giáo Shojin",
+      "components": [
+        "sword",
+        "tear"
+      ]
+    },
+    {
+      "id": "archangel",
+      "name": "Quyền Trượng Thiên Thần",
+      "components": [
+        "rod",
+        "tear"
+      ]
+    },
+    {
+      "id": "infinity_edge",
+      "name": "Vô Cực Kiếm",
+      "components": [
+        "sword",
+        "glove"
+      ]
+    },
+    {
+      "id": "last_whisper",
+      "name": "Cung Xanh",
+      "components": [
+        "bow",
+        "glove"
+      ]
+    },
+    {
+      "id": "deathblade",
+      "name": "Kiếm Tử Thần",
+      "components": [
+        "sword",
+        "sword"
+      ]
+    },
+    {
+      "id": "jeweled_gauntlet",
+      "name": "Găng Bảo Thạch",
+      "components": [
+        "rod",
+        "glove"
+      ]
+    },
+    {
+      "id": "blue_buff",
+      "name": "Bùa Xanh",
+      "components": [
+        "tear",
+        "tear"
+      ]
+    },
+    {
+      "id": "giant_slayer",
+      "name": "Diệt Khổng Lồ",
+      "components": [
+        "sword",
+        "bow"
+      ]
+    },
+    {
+      "id": "warmog",
+      "name": "Giáp Máu Warmog",
+      "components": [
+        "belt",
+        "belt"
+      ]
+    },
+    {
+      "id": "gargoyle",
+      "name": "Thú Tượng Thạch Giáp",
+      "components": [
+        "vest",
+        "cloak"
+      ]
+    },
+    {
+      "id": "sunfire",
+      "name": "Áo Choàng Lửa",
+      "components": [
+        "vest",
+        "belt"
+      ]
+    },
+    {
+      "id": "bramble",
+      "name": "Áo Choàng Gai",
+      "components": [
+        "vest",
+        "vest"
+      ]
+    },
+    {
+      "id": "dragon_claw",
+      "name": "Vuốt Rồng",
+      "components": [
+        "cloak",
+        "cloak"
+      ]
+    }
+  ],
+  "augments": [
+    {
+      "id": "combat_training",
+      "name": "Huấn luyện chiến đấu",
+      "tier": "A",
+      "description": "Ví dụ lõi thiên về sát thương đánh tay; ưu tiên hướng AD.",
+      "tags": [
+        "ad",
+        "combat"
+      ],
+      "source": "Biên soạn minh họa nội bộ · DEMO-13"
+    },
+    {
+      "id": "magic_wand",
+      "name": "Sức mạnh phép thuật",
+      "tier": "A",
+      "description": "Ví dụ lõi thiên về sát thương phép; ưu tiên hướng AP.",
+      "tags": [
+        "ap",
+        "combat"
+      ],
+      "source": "Biên soạn minh họa nội bộ · DEMO-13"
+    },
+    {
+      "id": "rich_get_richer",
+      "name": "Đầu tư dài hạn",
+      "tier": "S",
+      "description": "Ví dụ lõi kinh tế; có giá trị khi còn thời gian lên cấp.",
+      "tags": [
+        "economy",
+        "fast_level"
+      ],
+      "source": "Biên soạn minh họa nội bộ · DEMO-13"
+    },
+    {
+      "id": "portable_forge",
+      "name": "Kho trang bị",
+      "tier": "A",
+      "description": "Ví dụ lõi cung cấp trang bị; cần xét đồ cụ thể sau khi chọn.",
+      "tags": [
+        "items"
+      ],
+      "source": "Biên soạn minh họa nội bộ · DEMO-13"
+    },
+    {
+      "id": "stand_united",
+      "name": "Sức mạnh tộc hệ",
+      "tier": "A",
+      "description": "Ví dụ lõi chiến đấu cho đội hình nhiều tộc hệ.",
+      "tags": [
+        "combat",
+        "flex"
+      ],
+      "source": "Biên soạn minh họa nội bộ · DEMO-13"
+    },
+    {
+      "id": "tiny_titans",
+      "name": "Dự trữ sinh lực",
+      "tier": "B",
+      "description": "Ví dụ lõi hồi máu để minh họa đánh giá theo tình huống.",
+      "tags": [
+        "health",
+        "economy"
+      ],
+      "source": "Biên soạn minh họa nội bộ · DEMO-13"
+    }
+  ],
+  "comps": [
+    {
+      "id": "automata",
+      "name": "Kog’Maw • Cỗ Máy",
+      "tier": "A",
+      "style": "reroll",
+      "target_level": 7,
+      "carry": "kogmaw",
+      "units": [
+        "amumu",
+        "nocturne",
+        "blitzcrank",
+        "kogmaw",
+        "scar",
+        "zeri",
+        "garen"
+      ],
+      "items": [
+        "rageblade",
+        "archangel",
+        "shojin"
+      ],
+      "augment_tags": [
+        "ap",
+        "combat"
+      ],
+      "notes": "Tập trung Kog’Maw và tuyến trước. Reroll ở cấp 7 khi đủ kinh tế; đừng cố đuổi 3 sao nếu bị tranh.",
+      "source": "Biên soạn minh họa nội bộ · DEMO-13"
+    },
+    {
+      "id": "rebel",
+      "name": "Zoe • Nổi Loạn",
+      "tier": "A",
+      "style": "fast_8",
+      "target_level": 8,
+      "carry": "zoe",
+      "units": [
+        "vex",
+        "akali",
+        "sett",
+        "ezreal",
+        "illaoi",
+        "zoe",
+        "jinx",
+        "leona"
+      ],
+      "items": [
+        "shojin",
+        "jeweled_gauntlet",
+        "archangel"
+      ],
+      "augment_tags": [
+        "ap",
+        "fast_level",
+        "combat"
+      ],
+      "notes": "Giữ đồ phép bằng tướng tạm; lên 8 tìm Zoe và Illaoi. Jinx là nâng cấp đắt tiền, không mặc định có sẵn.",
+      "source": "Biên soạn minh họa nội bộ · DEMO-13"
+    },
+    {
+      "id": "scrap",
+      "name": "Corki • Tái Chế",
+      "tier": "A",
+      "style": "fast_8",
+      "target_level": 8,
+      "carry": "corki",
+      "units": [
+        "trundle",
+        "gangplank",
+        "corki",
+        "rumble",
+        "ezreal",
+        "tristana",
+        "illaoi",
+        "leona"
+      ],
+      "items": [
+        "infinity_edge",
+        "last_whisper",
+        "giant_slayer"
+      ],
+      "augment_tags": [
+        "ad",
+        "fast_level",
+        "items"
+      ],
+      "notes": "Cân bằng tuyến trước và sát thương. Giữ cặp tướng sẵn có, tránh bán bàn ổn định chỉ để ép đủ khung.",
+      "source": "Biên soạn minh họa nội bộ · DEMO-13"
+    },
+    {
+      "id": "academy",
+      "name": "Heimer • Học Viện",
+      "tier": "A",
+      "style": "fast_8",
+      "target_level": 8,
+      "carry": "heimerdinger",
+      "units": [
+        "lux",
+        "leona",
+        "ezreal",
+        "heimerdinger",
+        "jayce",
+        "rell",
+        "illaoi",
+        "nunu"
+      ],
+      "items": [
+        "blue_buff",
+        "archangel",
+        "jeweled_gauntlet"
+      ],
+      "augment_tags": [
+        "ap",
+        "fast_level",
+        "items"
+      ],
+      "notes": "Đồ mana và AP định hướng carry phép. Cần tuyến trước đủ lâu để carry gây sát thương.",
+      "source": "Biên soạn minh họa nội bộ · DEMO-13"
+    },
+    {
+      "id": "conqueror",
+      "name": "Draven • Chinh Phục",
+      "tier": "B",
+      "style": "reroll",
+      "target_level": 5,
+      "carry": "draven",
+      "units": [
+        "darius",
+        "draven",
+        "rell",
+        "swain",
+        "gangplank"
+      ],
+      "items": [
+        "rageblade",
+        "infinity_edge",
+        "deathblade"
+      ],
+      "augment_tags": [
+        "ad",
+        "combat"
+      ],
+      "notes": "Khung reroll cấp thấp để thử engine. Chỉ theo khi sẵn nhiều bản sao; bản MVP chưa mô phỏng tỷ lệ roll hoặc ghép sao.",
+      "source": "Biên soạn minh họa nội bộ · DEMO-13"
+    }
+  ]
+}
